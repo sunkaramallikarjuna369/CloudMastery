@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudMastery — Zero to Cloud Architect</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f172a;color:#f1f5f9;min-height:100vh}
+  .hero{text-align:center;padding:3rem 1rem 2rem;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)}
+  .hero h1{font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,#3b82f6,#10b981,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem}
+  .hero p{font-size:1.1rem;color:#94a3b8;max-width:700px;margin:0 auto 1.5rem}
+  .badge-row{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+  .badge{background:rgba(59,130,246,0.15);color:#93c5fd;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;font-weight:600}
+  .badge-green{background:rgba(16,185,129,0.15);color:#6ee7b7}
+  .badge-purple{background:rgba(139,92,246,0.15);color:#c4b5fd}
+  .badge-amber{background:rgba(245,158,11,0.15);color:#fbbf24}
+  .container{max-width:1200px;margin:0 auto;padding:1rem}
+  .section-title{font-size:1.3rem;font-weight:700;color:#f59e0b;margin:2rem 0 1rem;padding-left:0.5rem;border-left:4px solid #f59e0b}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:1rem}
+  .card{background:#1e293b;border-radius:12px;padding:1.2rem;border:1px solid #334155;transition:all 0.3s ease;text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:#3b82f6;transform:translateY(-3px);box-shadow:0 8px 25px rgba(59,130,246,0.15)}
+  .card-number{font-size:0.75rem;font-weight:700;color:#64748b;margin-bottom:0.3rem}
+  .card h3{font-size:1rem;font-weight:700;color:#f1f5f9;margin-bottom:0.4rem}
+  .card p{font-size:0.85rem;color:#94a3b8;line-height:1.5}
+  .card-tags{display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.6rem}
+  .tag{font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:10px;background:rgba(59,130,246,0.1);color:#93c5fd}
+  .tag-green{background:rgba(16,185,129,0.1);color:#6ee7b7}
+  .tag-purple{background:rgba(139,92,246,0.1);color:#c4b5fd}
+  .tag-red{background:rgba(239,68,68,0.1);color:#fca5a5}
+  .tag-amber{background:rgba(245,158,11,0.1);color:#fbbf24}
+  .footer{text-align:center;padding:2rem;color:#64748b;font-size:0.85rem;border-top:1px solid #1e293b;margin-top:2rem}
+  .stats{display:flex;gap:2rem;justify-content:center;margin:1.5rem 0}
+  .stat{text-align:center}
+  .stat-num{font-size:1.8rem;font-weight:800;color:#3b82f6}
+  .stat-label{font-size:0.8rem;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>CloudMastery</h1>
+  <p>The complete cloud computing journey — from absolute zero to cloud architect. 30 expert-level concept presentations covering every domain.</p>
+  <div class="badge-row">
+    <span class="badge">Full Stack</span>
+    <span class="badge badge-green">Data Engineering</span>
+    <span class="badge badge-purple">Data Science</span>
+    <span class="badge badge-amber">SRE</span>
+    <span class="badge">DevSecOps</span>
+    <span class="badge badge-green">DevOps</span>
+    <span class="badge badge-purple">IoT</span>
+    <span class="badge badge-amber">AI/ML</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Concepts</div></div>
+    <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Slides</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Cloud Providers</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Domains</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-title">Foundations & Core Concepts</div>
+  <div class="grid">
+    <a href="01-cloud-foundations/" class="card">
+      <div class="card-number">01</div>
+      <h3>Cloud Foundations</h3>
+      <p>What is cloud computing? IaaS, PaaS, SaaS, FaaS — the building blocks of everything.</p>
+      <div class="card-tags"><span class="tag">Beginner</span><span class="tag-green tag">Core</span></div>
+    </a>
+    <a href="02-service-models/" class="card">
+      <div class="card-number">02</div>
+      <h3>Service Models</h3>
+      <p>IaaS vs PaaS vs SaaS vs FaaS — when to use each, shared responsibility model.</p>
+      <div class="card-tags"><span class="tag">Beginner</span><span class="tag-green tag">Core</span></div>
+    </a>
+    <a href="03-deployment-models/" class="card">
+      <div class="card-number">03</div>
+      <h3>Deployment Models</h3>
+      <p>Public, private, hybrid, multi-cloud — choosing the right deployment strategy.</p>
+      <div class="card-tags"><span class="tag">Beginner</span><span class="tag-green tag">Core</span></div>
+    </a>
+    <a href="04-cloud-providers/" class="card">
+      <div class="card-number">04</div>
+      <h3>Cloud Providers</h3>
+      <p>AWS vs Azure vs GCP — service comparison, strengths, and when to choose each.</p>
+      <div class="card-tags"><span class="tag">Beginner</span><span class="tag-amber tag">Multi-Cloud</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">Infrastructure Services</div>
+  <div class="grid">
+    <a href="05-compute-services/" class="card">
+      <div class="card-number">05</div>
+      <h3>Compute Services</h3>
+      <p>EC2, Lambda, ECS, EKS — VMs, containers, serverless, and when to use each.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">Full Stack</span></div>
+    </a>
+    <a href="06-storage-services/" class="card">
+      <div class="card-number">06</div>
+      <h3>Storage Services</h3>
+      <p>S3, EBS, EFS, Glacier — object, block, file storage and data lifecycle.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">Data Eng</span></div>
+    </a>
+    <a href="07-networking/" class="card">
+      <div class="card-number">07</div>
+      <h3>Networking</h3>
+      <p>VPC, subnets, load balancers, DNS, CDN — connecting everything together.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-red tag">Critical</span></div>
+    </a>
+    <a href="08-databases/" class="card">
+      <div class="card-number">08</div>
+      <h3>Databases</h3>
+      <p>RDS, DynamoDB, Aurora, Redis — relational, NoSQL, caching, and choosing right.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">Full Stack</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">Security & Compliance</div>
+  <div class="grid">
+    <a href="09-cloud-security/" class="card">
+      <div class="card-number">09</div>
+      <h3>Cloud Security</h3>
+      <p>IAM, encryption, network security, compliance — securing your cloud estate.</p>
+      <div class="card-tags"><span class="tag-red tag">Security</span><span class="tag">All Domains</span></div>
+    </a>
+    <a href="30-security-services/" class="card">
+      <div class="card-number">30</div>
+      <h3>Security Services</h3>
+      <p>WAF, KMS, GuardDuty, SIEM, CSPM, Zero Trust — defense in depth with cloud-native tools.</p>
+      <div class="card-tags"><span class="tag-red tag">Security</span><span class="tag-purple tag">Expert</span></div>
+    </a>
+    <a href="13-devsecops/" class="card">
+      <div class="card-number">13</div>
+      <h3>DevSecOps</h3>
+      <p>Shift left security, SAST, DAST, container scanning, OWASP — security in CI/CD.</p>
+      <div class="card-tags"><span class="tag-red tag">Security</span><span class="tag-amber tag">DevOps</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">Modern Application Development</div>
+  <div class="grid">
+    <a href="10-containers-kubernetes/" class="card">
+      <div class="card-number">10</div>
+      <h3>Containers & Kubernetes</h3>
+      <p>Docker, ECS, EKS, Fargate — containerization and orchestration at scale.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">DevOps</span></div>
+    </a>
+    <a href="11-serverless/" class="card">
+      <div class="card-number">11</div>
+      <h3>Serverless Architecture</h3>
+      <p>Lambda, API Gateway, DynamoDB, Step Functions — event-driven, pay-per-use.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">Full Stack</span></div>
+    </a>
+    <a href="19-microservices/" class="card">
+      <div class="card-number">19</div>
+      <h3>Microservices</h3>
+      <p>Domain-driven design, communication patterns, service mesh, anti-patterns.</p>
+      <div class="card-tags"><span class="tag-purple tag">Advanced</span><span class="tag-green tag">Architecture</span></div>
+    </a>
+    <a href="18-cloud-architecture-patterns/" class="card">
+      <div class="card-number">18</div>
+      <h3>Architecture Patterns</h3>
+      <p>Event-driven, CQRS, Saga, Circuit Breaker — Well-Architected Framework.</p>
+      <div class="card-tags"><span class="tag-purple tag">Advanced</span><span class="tag-green tag">Architecture</span></div>
+    </a>
+    <a href="25-fullstack-cloud/" class="card">
+      <div class="card-number">25</div>
+      <h3>Full Stack Cloud</h3>
+      <p>Frontend + backend + database + CDN + auth — complete app deployment on cloud.</p>
+      <div class="card-tags"><span class="tag">Intermediate</span><span class="tag-green tag">Full Stack</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">DevOps, CI/CD & Operations</div>
+  <div class="grid">
+    <a href="12-devops-cicd/" class="card">
+      <div class="card-number">12</div>
+      <h3>DevOps & CI/CD</h3>
+      <p>DevOps culture, CI/CD pipelines, deployment strategies, DORA metrics.</p>
+      <div class="card-tags"><span class="tag-amber tag">DevOps</span><span class="tag">All Domains</span></div>
+    </a>
+    <a href="15-infrastructure-as-code/" class="card">
+      <div class="card-number">15</div>
+      <h3>Infrastructure as Code</h3>
+      <p>Terraform, CloudFormation, Pulumi, CDK — automate infrastructure provisioning.</p>
+      <div class="card-tags"><span class="tag-amber tag">DevOps</span><span class="tag-green tag">SRE</span></div>
+    </a>
+    <a href="14-monitoring-observability/" class="card">
+      <div class="card-number">14</div>
+      <h3>Monitoring & Observability</h3>
+      <p>Metrics, logs, traces — three pillars, Golden Signals, alerting strategies.</p>
+      <div class="card-tags"><span class="tag-amber tag">SRE</span><span class="tag-green tag">DevOps</span></div>
+    </a>
+    <a href="26-post-deployment-monitoring/" class="card">
+      <div class="card-number">26</div>
+      <h3>Post-Deployment Monitoring</h3>
+      <p>Health checks, canary deploys, APM, RUM, auto-rollback — verify every release.</p>
+      <div class="card-tags"><span class="tag-amber tag">SRE</span><span class="tag-green tag">DevOps</span></div>
+    </a>
+    <a href="24-sre-practices/" class="card">
+      <div class="card-number">24</div>
+      <h3>SRE Practices</h3>
+      <p>SLIs, SLOs, error budgets, toil reduction, incident management — Google's approach.</p>
+      <div class="card-tags"><span class="tag-amber tag">SRE</span><span class="tag-purple tag">Expert</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">Data & AI</div>
+  <div class="grid">
+    <a href="22-data-engineering/" class="card">
+      <div class="card-number">22</div>
+      <h3>Data Engineering</h3>
+      <p>ETL/ELT, data lakes, streaming, Spark, dbt, Airflow — building data pipelines.</p>
+      <div class="card-tags"><span class="tag-green tag">Data Eng</span><span class="tag-purple tag">Advanced</span></div>
+    </a>
+    <a href="23-data-science-cloud/" class="card">
+      <div class="card-number">23</div>
+      <h3>Data Science on Cloud</h3>
+      <p>ML workflows, feature stores, training, AutoML, experiment tracking.</p>
+      <div class="card-tags"><span class="tag-purple tag">Data Science</span><span class="tag">AI/ML</span></div>
+    </a>
+    <a href="17-ai-ml-cloud/" class="card">
+      <div class="card-number">17</div>
+      <h3>AI/ML in Cloud</h3>
+      <p>SageMaker, Vertex AI, MLOps pipeline, generative AI, RAG pattern.</p>
+      <div class="card-tags"><span class="tag">AI/ML</span><span class="tag-purple tag">Advanced</span></div>
+    </a>
+    <a href="28-ai-services/" class="card">
+      <div class="card-number">28</div>
+      <h3>AI Services</h3>
+      <p>Pre-built APIs, LLMs, RAG, agents, vision, NLP, speech — intelligence as a service.</p>
+      <div class="card-tags"><span class="tag">AI/ML</span><span class="tag-green tag">GenAI</span></div>
+    </a>
+    <a href="27-data-governance/" class="card">
+      <div class="card-number">27</div>
+      <h3>Data Governance</h3>
+      <p>Data catalogs, quality, lineage, privacy, compliance, access control — govern your data.</p>
+      <div class="card-tags"><span class="tag-green tag">Data Eng</span><span class="tag-red tag">Compliance</span></div>
+    </a>
+  </div>
+
+  <div class="section-title">Strategy & Operations</div>
+  <div class="grid">
+    <a href="20-cloud-migration/" class="card">
+      <div class="card-number">20</div>
+      <h3>Cloud Migration</h3>
+      <p>The 7 R's, migration phases, tools — moving from on-premises to cloud.</p>
+      <div class="card-tags"><span class="tag">Strategy</span><span class="tag-amber tag">All Domains</span></div>
+    </a>
+    <a href="21-disaster-recovery/" class="card">
+      <div class="card-number">21</div>
+      <h3>Disaster Recovery</h3>
+      <p>RPO, RTO, multi-region, chaos engineering — surviving the worst day.</p>
+      <div class="card-tags"><span class="tag-red tag">Critical</span><span class="tag-amber tag">SRE</span></div>
+    </a>
+    <a href="16-cost-management/" class="card">
+      <div class="card-number">16</div>
+      <h3>Cost Management</h3>
+      <p>FinOps, right-sizing, reserved instances, tagging — optimize cloud spend.</p>
+      <div class="card-tags"><span class="tag-amber tag">FinOps</span><span class="tag">All Domains</span></div>
+    </a>
+    <a href="29-iot-cloud/" class="card">
+      <div class="card-number">29</div>
+      <h3>IoT on Cloud</h3>
+      <p>Device management, MQTT, edge computing, digital twins, real-time analytics.</p>
+      <div class="card-tags"><span class="tag-purple tag">IoT</span><span class="tag-green tag">Edge</span></div>
+    </a>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>CloudMastery — 30 concepts covering the complete cloud computing journey</p>
+  <p>AWS • Azure • GCP | Full Stack • Data Engineering • Data Science • SRE • DevSecOps • DevOps • IoT • AI/ML</p>
+</div>
+
+</body>
+</html>

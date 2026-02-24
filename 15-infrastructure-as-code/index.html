@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrastructure as Code — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Infrastructure as Code</h1>
+    <p class="subtitle">Terraform, CloudFormation, Pulumi & Ansible — Automate Everything</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">Multi-Cloud</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Why Infrastructure as Code?</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Blueprint vs Freehand Drawing</div>
+      <p>Clicking through the AWS console is like drawing a building freehand — it works once but is impossible to replicate exactly. IaC is the blueprint: version-controlled, reviewable, repeatable, and automated.</p>
+    </div>
+    <div class="comparison">
+      <div class="comparison-before">
+        <div class="comparison-label">Manual (ClickOps)</div>
+        <ul>
+          <li>Click through console UI</li>
+          <li>Undocumented — "who changed what?"</li>
+          <li>Impossible to reproduce exactly</li>
+          <li>No code review for infra changes</li>
+          <li>Hours to set up new environment</li>
+          <li>Drift between environments</li>
+        </ul>
+      </div>
+      <div class="comparison-after">
+        <div class="comparison-label">Infrastructure as Code</div>
+        <ul>
+          <li>Define infra in code files</li>
+          <li>Version controlled in Git</li>
+          <li>Reproducible with one command</li>
+          <li>PR reviews for all infra changes</li>
+          <li>Minutes to create new environment</li>
+          <li>Identical dev/staging/production</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>IaC Tools Landscape</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Tool</th><th>Language</th><th>Type</th><th>Multi-Cloud</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Terraform</strong></td><td>HCL</td><td>Declarative</td><td>Yes (any provider)</td><td>Multi-cloud, most popular IaC</td></tr>
+          <tr><td><strong>OpenTofu</strong></td><td>HCL</td><td>Declarative</td><td>Yes</td><td>Open-source Terraform fork</td></tr>
+          <tr><td><strong>CloudFormation</strong></td><td>YAML/JSON</td><td>Declarative</td><td>AWS only</td><td>AWS-native, deep integration</td></tr>
+          <tr><td><strong>Pulumi</strong></td><td>Python/TS/Go</td><td>Imperative</td><td>Yes</td><td>Developers who prefer real code</td></tr>
+          <tr><td><strong>CDK (AWS)</strong></td><td>Python/TS/Java</td><td>Imperative → CF</td><td>AWS only</td><td>AWS devs who dislike YAML</td></tr>
+          <tr><td><strong>Bicep</strong></td><td>Bicep DSL</td><td>Declarative</td><td>Azure only</td><td>Azure-native IaC</td></tr>
+          <tr><td><strong>Ansible</strong></td><td>YAML</td><td>Procedural</td><td>Yes</td><td>Configuration management, OS setup</td></tr>
+          <tr><td><strong>Crossplane</strong></td><td>YAML (K8s)</td><td>Declarative</td><td>Yes</td><td>K8s-native cloud management</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <svg viewBox="0 0 800 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;margin:1em auto;display:block;">
+      <text x="400" y="20" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">IaC Adoption Spectrum</text>
+      <defs><linearGradient id="iacspectrum" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ef4444"/><stop offset="50%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#10b981"/></linearGradient></defs>
+      <rect x="50" y="50" width="700" height="8" rx="4" fill="url(#iacspectrum)"/>
+      <circle cx="100" cy="54" r="10" fill="#ef4444"/><text x="100" y="85" text-anchor="middle" fill="#fca5a5" font-size="10">Console</text><text x="100" y="98" text-anchor="middle" fill="#94a3b8" font-size="8">(No IaC)</text>
+      <circle cx="250" cy="54" r="10" fill="#f97316"/><text x="250" y="85" text-anchor="middle" fill="#fb923c" font-size="10">Scripts</text><text x="250" y="98" text-anchor="middle" fill="#94a3b8" font-size="8">(aws cli)</text>
+      <circle cx="400" cy="54" r="10" fill="#f59e0b"/><text x="400" y="85" text-anchor="middle" fill="#fbbf24" font-size="10">Terraform</text><text x="400" y="98" text-anchor="middle" fill="#94a3b8" font-size="8">(Declarative)</text>
+      <circle cx="550" cy="54" r="10" fill="#84cc16"/><text x="550" y="85" text-anchor="middle" fill="#a3e635" font-size="10">GitOps</text><text x="550" y="98" text-anchor="middle" fill="#94a3b8" font-size="8">(PR-driven)</text>
+      <circle cx="700" cy="54" r="10" fill="#10b981"/><text x="700" y="85" text-anchor="middle" fill="#6ee7b7" font-size="10">Platform Eng</text><text x="700" y="98" text-anchor="middle" fill="#94a3b8" font-size="8">(Self-service)</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Terraform — Deep Dive</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">HCL — Terraform: Complete VPC + EKS</span></div>
+      <pre><code># Provider configuration
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 5.0" }
+  }
+  backend "s3" {
+    bucket = "my-terraform-state"
+    key    = "prod/terraform.tfstate"
+    region = "us-east-1"
+    dynamodb_table = "terraform-locks"
+    encrypt = true
+  }
+}
+
+provider "aws" { region = var.region }
+
+# VPC with public and private subnets
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "5.0.0"
+  name    = "${var.env}-vpc"
+  cidr    = "10.0.0.0/16"
+  azs             = ["us-east-1a", "us-east-1b", "us-east-1c"]
+  private_subnets = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
+  public_subnets  = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
+  enable_nat_gateway = true
+  single_nat_gateway = var.env != "prod"  # Save costs in non-prod
+}
+
+# EKS Cluster
+module "eks" {
+  source          = "terraform-aws-modules/eks/aws"
+  version         = "20.0.0"
+  cluster_name    = "${var.env}-cluster"
+  cluster_version = "1.29"
+  vpc_id          = module.vpc.vpc_id
+  subnet_ids      = module.vpc.private_subnets
+
+  eks_managed_node_groups = {
+    general = {
+      instance_types = ["m6i.xlarge"]
+      min_size       = 2
+      max_size       = 10
+      desired_size   = 3
+    }
+  }
+}
+
+# RDS PostgreSQL
+resource "aws_db_instance" "main" {
+  engine            = "postgres"
+  engine_version    = "15.4"
+  instance_class    = "db.r6g.xlarge"
+  allocated_storage = 100
+  storage_encrypted = true
+  multi_az          = var.env == "prod"
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  vpc_security_group_ids = [aws_security_group.db.id]
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Terraform Workflow & Best Practices</h2>
+    <div class="two-col">
+      <div>
+        <h3>Core Commands</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Bash</span></div>
+          <pre><code># Initialize providers and backend
+terraform init
+
+# Preview changes (dry run)
+terraform plan -out=tfplan
+
+# Apply changes
+terraform apply tfplan
+
+# Destroy infrastructure
+terraform destroy
+
+# Import existing resources
+terraform import aws_s3_bucket.data my-bucket
+
+# State management
+terraform state list
+terraform state show aws_db_instance.main</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Best Practices</h3>
+        <ul>
+          <li><strong>Remote state:</strong> Store tfstate in S3 + DynamoDB lock</li>
+          <li><strong>Modules:</strong> Reusable components (VPC, EKS, RDS modules)</li>
+          <li><strong>Workspaces:</strong> Same code for dev/staging/prod</li>
+          <li><strong>Variables:</strong> Use tfvars files per environment</li>
+          <li><strong>Plan before apply:</strong> Always review the plan</li>
+          <li><strong>CI/CD integration:</strong> Atlantis or Terraform Cloud for PR-based deploys</li>
+          <li><strong>Security scan:</strong> Run Checkov/tfsec before apply</li>
+          <li><strong>Tagging:</strong> Tag all resources for cost tracking</li>
+        </ul>
+        <div class="warning-box">
+          <div class="warning-title">Critical Rule</div>
+          <p>NEVER manually modify resources managed by Terraform in the console. This causes <strong>state drift</strong> and can lead to accidental destruction of resources on next apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li><strong>Terraform</strong> is the industry standard for multi-cloud IaC — learn it first</li>
+      <li>Use <strong>remote state</strong> (S3 + DynamoDB) with encryption — never local state in production</li>
+      <li>Use <strong>modules</strong> to create reusable infrastructure components</li>
+      <li>Always <strong>plan before apply</strong> — review changes carefully in PR reviews</li>
+      <li>Run <strong>security scans</strong> (Checkov, tfsec) in CI/CD pipelines</li>
+      <li>Never modify Terraform-managed resources manually — causes state drift</li>
+      <li>Use <strong>workspaces or separate directories</strong> for dev/staging/prod environments</li>
+      <li>Tag all resources for cost allocation and compliance tracking</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

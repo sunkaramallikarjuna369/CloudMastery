@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Containers & Kubernetes — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Containers & Kubernetes</h1>
+    <p class="subtitle">Docker, K8s Orchestration, Helm, Service Mesh — Standardized Shipping for the Cloud</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS EKS / Azure AKS / GCP GKE</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Why Containers?</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Shipping Containers</div>
+      <p>Before shipping containers, dockers loaded cargo item by item. Containers standardized shipping — put anything in a standard metal box, and it works on any ship, truck, or train. Docker does the same for software.</p>
+    </div>
+    <div class="comparison">
+      <div class="comparison-before">
+        <div class="comparison-label">Without Containers (VMs)</div>
+        <ul>
+          <li>Full OS per application (GB-sized)</li>
+          <li>"Works on my machine" problems</li>
+          <li>Minutes to boot a new VM</li>
+          <li>Heavy resource overhead (hypervisor)</li>
+          <li>Different configs per environment</li>
+        </ul>
+      </div>
+      <div class="comparison-after">
+        <div class="comparison-label">With Containers (Docker)</div>
+        <ul>
+          <li>Shared OS kernel (MB-sized images)</li>
+          <li>Identical everywhere: dev = staging = prod</li>
+          <li>Starts in milliseconds</li>
+          <li>Near-native performance</li>
+          <li>Immutable: same image, any environment</li>
+        </ul>
+      </div>
+    </div>
+    <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;margin:1em auto;display:block;">
+      <!-- VM Architecture -->
+      <rect x="20" y="10" width="350" height="230" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+      <text x="195" y="35" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">Virtual Machines</text>
+      <rect x="35" y="50" width="100" height="60" rx="6" fill="rgba(239,68,68,0.15)"/>
+      <text x="85" y="72" text-anchor="middle" fill="#fca5a5" font-size="9">App A</text>
+      <text x="85" y="86" text-anchor="middle" fill="#fca5a5" font-size="8">Guest OS</text>
+      <text x="85" y="98" text-anchor="middle" fill="#fca5a5" font-size="8">Bins/Libs</text>
+      <rect x="145" y="50" width="100" height="60" rx="6" fill="rgba(239,68,68,0.15)"/>
+      <text x="195" y="72" text-anchor="middle" fill="#fca5a5" font-size="9">App B</text>
+      <text x="195" y="86" text-anchor="middle" fill="#fca5a5" font-size="8">Guest OS</text>
+      <text x="195" y="98" text-anchor="middle" fill="#fca5a5" font-size="8">Bins/Libs</text>
+      <rect x="255" y="50" width="100" height="60" rx="6" fill="rgba(239,68,68,0.15)"/>
+      <text x="305" y="72" text-anchor="middle" fill="#fca5a5" font-size="9">App C</text>
+      <text x="305" y="86" text-anchor="middle" fill="#fca5a5" font-size="8">Guest OS</text>
+      <text x="305" y="98" text-anchor="middle" fill="#fca5a5" font-size="8">Bins/Libs</text>
+      <rect x="35" y="120" width="320" height="30" rx="6" fill="rgba(245,158,11,0.15)"/>
+      <text x="195" y="140" text-anchor="middle" fill="#fbbf24" font-size="11">Hypervisor (VMware / KVM)</text>
+      <rect x="35" y="160" width="320" height="30" rx="6" fill="rgba(59,130,246,0.15)"/>
+      <text x="195" y="180" text-anchor="middle" fill="#93c5fd" font-size="11">Host Operating System</text>
+      <rect x="35" y="200" width="320" height="25" rx="6" fill="rgba(100,116,139,0.15)"/>
+      <text x="195" y="217" text-anchor="middle" fill="#94a3b8" font-size="10">Physical Hardware</text>
+      <!-- Container Architecture -->
+      <rect x="420" y="10" width="360" height="230" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="600" y="35" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">Containers (Docker)</text>
+      <rect x="435" y="50" width="100" height="45" rx="6" fill="rgba(16,185,129,0.15)"/>
+      <text x="485" y="72" text-anchor="middle" fill="#6ee7b7" font-size="9">App A</text>
+      <text x="485" y="86" text-anchor="middle" fill="#6ee7b7" font-size="8">Bins/Libs</text>
+      <rect x="545" y="50" width="100" height="45" rx="6" fill="rgba(16,185,129,0.15)"/>
+      <text x="595" y="72" text-anchor="middle" fill="#6ee7b7" font-size="9">App B</text>
+      <text x="595" y="86" text-anchor="middle" fill="#6ee7b7" font-size="8">Bins/Libs</text>
+      <rect x="655" y="50" width="100" height="45" rx="6" fill="rgba(16,185,129,0.15)"/>
+      <text x="705" y="72" text-anchor="middle" fill="#6ee7b7" font-size="9">App C</text>
+      <text x="705" y="86" text-anchor="middle" fill="#6ee7b7" font-size="8">Bins/Libs</text>
+      <rect x="435" y="105" width="320" height="30" rx="6" fill="rgba(245,158,11,0.15)"/>
+      <text x="595" y="125" text-anchor="middle" fill="#fbbf24" font-size="11">Container Runtime (Docker Engine)</text>
+      <rect x="435" y="145" width="320" height="30" rx="6" fill="rgba(59,130,246,0.15)"/>
+      <text x="595" y="165" text-anchor="middle" fill="#93c5fd" font-size="11">Host Operating System (Shared Kernel)</text>
+      <rect x="435" y="185" width="320" height="25" rx="6" fill="rgba(100,116,139,0.15)"/>
+      <text x="595" y="202" text-anchor="middle" fill="#94a3b8" font-size="10">Physical Hardware</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Docker — Building & Running Containers</h2>
+    <div class="two-col">
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Dockerfile — Python API</span></div>
+          <pre><code># Multi-stage build for minimal image
+FROM python:3.12-slim AS builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+FROM python:3.12-slim
+WORKDIR /app
+COPY --from=builder /usr/local/lib/python3.12 /usr/local/lib/python3.12
+COPY . .
+
+# Non-root user for security
+RUN adduser --disabled-password appuser
+USER appuser
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD curl -f http://localhost:8000/health || exit 1
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+        </div>
+      </div>
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Bash — Docker Commands</span></div>
+          <pre><code># Build image
+docker build -t myapi:v1.2.0 .
+
+# Run container
+docker run -d -p 8000:8000 \
+  --name api \
+  --memory=512m --cpus=1 \
+  -e DATABASE_URL=postgres://... \
+  myapi:v1.2.0
+
+# Push to ECR (AWS Container Registry)
+aws ecr get-login-password | \
+  docker login --username AWS --password-stdin \
+  123456.dkr.ecr.us-east-1.amazonaws.com
+
+docker tag myapi:v1.2.0 \
+  123456.dkr.ecr.us-east-1.amazonaws.com/myapi:v1.2.0
+docker push \
+  123456.dkr.ecr.us-east-1.amazonaws.com/myapi:v1.2.0</code></pre>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Docker Best Practices</div>
+          <ul>
+            <li>Use multi-stage builds (reduce image size 70%+)</li>
+            <li>Run as non-root user</li>
+            <li>Pin base image versions (never use :latest in prod)</li>
+            <li>Use .dockerignore to exclude test files, docs</li>
+            <li>Add HEALTHCHECK for orchestrator integration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Kubernetes — The Container Orchestrator</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: The Grand Shipping Port</div>
+      <p>If Docker is the shipping container, Kubernetes is the port authority. It decides which ship has space, automatically replaces broken containers, handles traffic routing, and scales up during peak hours.</p>
+    </div>
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Control Plane -->
+      <rect x="20" y="20" width="860" height="80" rx="12" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="2"/>
+      <text x="450" y="45" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">Control Plane (Master)</text>
+      <rect x="40" y="55" width="130" height="30" rx="6" fill="rgba(59,130,246,0.2)"/><text x="105" y="75" text-anchor="middle" fill="#93c5fd" font-size="9">API Server</text>
+      <rect x="185" y="55" width="130" height="30" rx="6" fill="rgba(59,130,246,0.2)"/><text x="250" y="75" text-anchor="middle" fill="#93c5fd" font-size="9">Scheduler</text>
+      <rect x="330" y="55" width="160" height="30" rx="6" fill="rgba(59,130,246,0.2)"/><text x="410" y="75" text-anchor="middle" fill="#93c5fd" font-size="9">Controller Manager</text>
+      <rect x="505" y="55" width="130" height="30" rx="6" fill="rgba(59,130,246,0.2)"/><text x="570" y="75" text-anchor="middle" fill="#93c5fd" font-size="9">etcd (State Store)</text>
+      <rect x="650" y="55" width="210" height="30" rx="6" fill="rgba(59,130,246,0.2)"/><text x="755" y="75" text-anchor="middle" fill="#93c5fd" font-size="9">Cloud Controller Manager</text>
+      <!-- Worker Nodes -->
+      <rect x="20" y="120" width="420" height="180" rx="12" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="2"/>
+      <text x="230" y="145" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">Worker Node 1</text>
+      <rect x="40" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="100" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: frontend</text>
+      <text x="100" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">nginx:1.25</text>
+      <rect x="170" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="230" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: api-v2</text>
+      <text x="230" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">myapi:v2.1.0</text>
+      <rect x="300" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="360" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: worker</text>
+      <text x="360" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">celery:latest</text>
+      <rect x="40" y="215" width="190" height="25" rx="5" fill="rgba(245,158,11,0.15)"/>
+      <text x="135" y="232" text-anchor="middle" fill="#fbbf24" font-size="9">kubelet + kube-proxy</text>
+      <rect x="240" y="215" width="190" height="25" rx="5" fill="rgba(245,158,11,0.15)"/>
+      <text x="335" y="232" text-anchor="middle" fill="#fbbf24" font-size="9">Container Runtime (containerd)</text>
+      <!-- Node 2 -->
+      <rect x="460" y="120" width="420" height="180" rx="12" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="2"/>
+      <text x="670" y="145" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">Worker Node 2</text>
+      <rect x="480" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="540" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: api-v2</text>
+      <text x="540" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">myapi:v2.1.0</text>
+      <rect x="610" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="670" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: api-v2</text>
+      <text x="670" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">myapi:v2.1.0</text>
+      <rect x="740" y="155" width="120" height="50" rx="8" fill="rgba(139,92,246,0.15)"/>
+      <text x="800" y="175" text-anchor="middle" fill="#c4b5fd" font-size="9">Pod: redis</text>
+      <text x="800" y="193" text-anchor="middle" fill="#94a3b8" font-size="8">redis:7-alpine</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Kubernetes YAML — Deployment & Service</h2>
+    <div class="two-col">
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">YAML — Deployment</span></div>
+          <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+      - name: api
+        image: 123456.dkr.ecr.us-east-1.amazonaws.com/myapi:v2.1.0
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: url</code></pre>
+        </div>
+      </div>
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">YAML — Service + HPA</span></div>
+          <pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: api-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: api
+  ports:
+  - port: 80
+    targetPort: 8000
+---
+# Auto-scale based on CPU
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 3
+  maxReplicas: 50
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70</code></pre>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Managed K8s Services</div>
+          <p><strong>EKS</strong> (AWS), <strong>AKS</strong> (Azure), <strong>GKE</strong> (GCP) — provider manages the control plane. You manage worker nodes (or use Fargate/Autopilot for fully managed).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>Docker containers ensure "build once, run anywhere" — eliminate environment inconsistencies</li>
+      <li>Use multi-stage builds, non-root users, and health checks in all Dockerfiles</li>
+      <li>Kubernetes orchestrates containers at scale — self-healing, auto-scaling, rolling updates</li>
+      <li>Use managed K8s (EKS/AKS/GKE) — don't manage the control plane yourself</li>
+      <li>Start with Fargate/Cloud Run if you don't need full K8s complexity</li>
+      <li>Use Helm charts for templated, repeatable deployments</li>
+      <li>Implement resource requests/limits on all pods to prevent noisy neighbors</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

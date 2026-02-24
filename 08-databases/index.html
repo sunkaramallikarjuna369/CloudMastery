@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Databases — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud Databases</h1>
+    <p class="subtitle">SQL, NoSQL, Data Warehouses & Caching — The Brains of Your Empire</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Database Landscape</h2>
+    <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Relational -->
+      <rect x="20" y="20" width="260" height="160" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <text x="150" y="50" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">Relational (SQL)</text>
+      <text x="150" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">"Organized Library"</text>
+      <text x="150" y="100" text-anchor="middle" fill="#f1f5f9" font-size="11">Structured rows & columns</text>
+      <text x="150" y="118" text-anchor="middle" fill="#f1f5f9" font-size="11">ACID transactions</text>
+      <text x="150" y="140" text-anchor="middle" fill="#ff9900" font-size="10">AWS: RDS, Aurora</text>
+      <text x="150" y="155" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Azure SQL, Cosmos (SQL API)</text>
+      <text x="150" y="170" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Cloud SQL, Spanner</text>
+      <!-- NoSQL Key-Value -->
+      <rect x="310" y="20" width="260" height="160" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="440" y="50" text-anchor="middle" fill="#10b981" font-size="14" font-weight="700">NoSQL (Key-Value / Document)</text>
+      <text x="440" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">"Fast Sticky Notes"</text>
+      <text x="440" y="100" text-anchor="middle" fill="#f1f5f9" font-size="11">Flexible schema (JSON)</text>
+      <text x="440" y="118" text-anchor="middle" fill="#f1f5f9" font-size="11">Millisecond latency at any scale</text>
+      <text x="440" y="140" text-anchor="middle" fill="#ff9900" font-size="10">AWS: DynamoDB, DocumentDB</text>
+      <text x="440" y="155" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Cosmos DB</text>
+      <text x="440" y="170" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Firestore, Bigtable</text>
+      <!-- Data Warehouse -->
+      <rect x="600" y="20" width="280" height="160" rx="14" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="740" y="50" text-anchor="middle" fill="#8b5cf6" font-size="14" font-weight="700">Data Warehouse (OLAP)</text>
+      <text x="740" y="75" text-anchor="middle" fill="#94a3b8" font-size="10">"Intelligence Center"</text>
+      <text x="740" y="100" text-anchor="middle" fill="#f1f5f9" font-size="11">Columnar storage, petabyte-scale</text>
+      <text x="740" y="118" text-anchor="middle" fill="#f1f5f9" font-size="11">Analytical queries (GROUP BY, JOIN)</text>
+      <text x="740" y="140" text-anchor="middle" fill="#ff9900" font-size="10">AWS: Redshift</text>
+      <text x="740" y="155" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Synapse Analytics</text>
+      <text x="740" y="170" text-anchor="middle" fill="#4285f4" font-size="10">GCP: BigQuery</text>
+      <!-- In-Memory Cache -->
+      <rect x="20" y="210" width="260" height="150" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="150" y="240" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">In-Memory Cache</text>
+      <text x="150" y="265" text-anchor="middle" fill="#94a3b8" font-size="10">"Speed Boost"</text>
+      <text x="150" y="290" text-anchor="middle" fill="#f1f5f9" font-size="11">Sub-millisecond reads</text>
+      <text x="150" y="308" text-anchor="middle" fill="#f1f5f9" font-size="11">Session store, leaderboards</text>
+      <text x="150" y="330" text-anchor="middle" fill="#ff9900" font-size="10">AWS: ElastiCache (Redis/Memcached)</text>
+      <text x="150" y="345" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Azure Cache for Redis</text>
+      <!-- Graph -->
+      <rect x="310" y="210" width="260" height="150" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+      <text x="440" y="240" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="700">Graph Database</text>
+      <text x="440" y="265" text-anchor="middle" fill="#94a3b8" font-size="10">"Relationship Map"</text>
+      <text x="440" y="290" text-anchor="middle" fill="#f1f5f9" font-size="11">Nodes + edges model</text>
+      <text x="440" y="308" text-anchor="middle" fill="#f1f5f9" font-size="11">Social networks, fraud detection</text>
+      <text x="440" y="330" text-anchor="middle" fill="#ff9900" font-size="10">AWS: Neptune</text>
+      <text x="440" y="345" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Cosmos DB (Gremlin)</text>
+      <!-- Time Series -->
+      <rect x="600" y="210" width="280" height="150" rx="14" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="740" y="240" text-anchor="middle" fill="#06b6d4" font-size="14" font-weight="700">Time-Series Database</text>
+      <text x="740" y="265" text-anchor="middle" fill="#94a3b8" font-size="10">"Event Timeline"</text>
+      <text x="740" y="290" text-anchor="middle" fill="#f1f5f9" font-size="11">IoT sensor data, metrics</text>
+      <text x="740" y="308" text-anchor="middle" fill="#f1f5f9" font-size="11">Optimized for time-based queries</text>
+      <text x="740" y="330" text-anchor="middle" fill="#ff9900" font-size="10">AWS: Timestream</text>
+      <text x="740" y="345" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Bigtable (time-series pattern)</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Relational Databases — RDS & Aurora</h2>
+    <div class="two-col">
+      <div>
+        <h3>Amazon RDS</h3>
+        <p>Managed relational database supporting PostgreSQL, MySQL, MariaDB, Oracle, SQL Server. AWS handles patching, backups, failover.</p>
+        <h3>Amazon Aurora</h3>
+        <p>AWS-designed, MySQL/PostgreSQL compatible. 5x faster than standard MySQL. Auto-scales storage from 10 GB to 128 TB.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">AWS CLI</span></div>
+          <pre><code># Create Aurora Serverless v2
+aws rds create-db-cluster \
+  --db-cluster-identifier prod-db \
+  --engine aurora-postgresql \
+  --engine-version 15.4 \
+  --serverless-v2-scaling-configuration \
+    MinCapacity=0.5,MaxCapacity=16 \
+  --master-username admin \
+  --manage-master-user-password</code></pre>
+        </div>
+      </div>
+      <div>
+        <div class="example-box">
+          <div class="example-title">When to Use SQL</div>
+          <ul>
+            <li><strong>E-Commerce:</strong> Orders, inventory, payments (ACID required)</li>
+            <li><strong>ERP/CRM:</strong> Complex JOINs across normalized tables</li>
+            <li><strong>Financial:</strong> Transactions must be exactly-once</li>
+            <li><strong>Healthcare:</strong> Patient records with referential integrity</li>
+          </ul>
+        </div>
+        <h3>Aurora vs RDS Decision</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Feature</th><th>RDS</th><th>Aurora</th></tr></thead>
+            <tbody>
+              <tr><td>Performance</td><td>Baseline</td><td>3-5x faster</td></tr>
+              <tr><td>Storage scaling</td><td>Manual (up to 64 TB)</td><td>Auto (up to 128 TB)</td></tr>
+              <tr><td>Read replicas</td><td>Up to 5</td><td>Up to 15</td></tr>
+              <tr><td>Failover time</td><td>60-120 sec</td><td>~30 sec</td></tr>
+              <tr><td>Cost</td><td>Lower</td><td>~20% more</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>NoSQL — DynamoDB & Cosmos DB</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: A Wall of Sticky Notes</div>
+      <p>Each sticky note is a document (JSON). You find any note in milliseconds, no matter how many millions of notes you have. No rigid schema — each note can have different fields.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>DynamoDB Key Concepts</h3>
+        <ul>
+          <li><strong>Partition Key:</strong> The "shelf label" — determines data placement</li>
+          <li><strong>Sort Key:</strong> Orders items within a partition</li>
+          <li><strong>GSI:</strong> Global Secondary Index — query on non-key attributes</li>
+          <li><strong>DynamoDB Streams:</strong> Real-time change data capture (CDC)</li>
+          <li><strong>On-Demand:</strong> Pay per request (no capacity planning)</li>
+          <li><strong>Provisioned:</strong> Set RCU/WCU for predictable cost</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — DynamoDB</span></div>
+          <pre><code>import boto3
+from boto3.dynamodb.conditions import Key
+
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('Orders')
+
+# Single-table design: PK=CUSTOMER#123
+response = table.query(
+    KeyConditionExpression=
+      Key('PK').eq('CUSTOMER#123') &
+      Key('SK').begins_with('ORDER#')
+)</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Database Selection Guide</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Scenario</th><th>Best Choice</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>E-commerce orders</td><td>Aurora</td><td>ACID, complex queries</td></tr>
+              <tr><td>User sessions</td><td>DynamoDB</td><td>ms latency, auto-scale</td></tr>
+              <tr><td>Analytics dashboard</td><td>Redshift/BigQuery</td><td>Columnar, petabyte</td></tr>
+              <tr><td>Real-time scoring</td><td>ElastiCache</td><td>Sub-ms latency</td></tr>
+              <tr><td>Social graph</td><td>Neptune</td><td>Relationship traversal</td></tr>
+              <tr><td>IoT metrics</td><td>Timestream</td><td>Time-based queries</td></tr>
+              <tr><td>Full-text search</td><td>OpenSearch</td><td>Inverted index</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warning-box">
+          <div class="warning-title">Anti-Pattern</div>
+          <p>Don't use DynamoDB for complex JOIN queries or ad-hoc analytics. Don't use RDS for simple key-value lookups at massive scale. Choose the right tool for the access pattern.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Data Warehousing — Redshift & BigQuery</h2>
+    <div class="two-col">
+      <div>
+        <h3>What is a Data Warehouse?</h3>
+        <p>A centralized repository optimized for analytical queries (OLAP). Data flows in from multiple sources (transactional DBs, logs, APIs) and is queried using SQL for business intelligence.</p>
+        <div class="example-box">
+          <div class="example-title">Example: Retail Analytics</div>
+          <p>Data from POS systems, website clicks, inventory DB, and marketing platforms flows into Redshift. Analysts run queries like: "What was our top-selling product in Q4 among 25-34 year-olds in the Midwest?" — scanning billions of rows in seconds.</p>
+        </div>
+      </div>
+      <div>
+        <h3>BigQuery (GCP) — Serverless</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">SQL — BigQuery</span></div>
+          <pre><code>-- Analyze 1 TB of data in seconds
+-- Pay only for data scanned ($5/TB)
+SELECT
+  product_category,
+  region,
+  SUM(revenue) as total_revenue,
+  COUNT(DISTINCT customer_id) as customers
+FROM `project.dataset.sales`
+WHERE order_date BETWEEN '2025-10-01'
+  AND '2025-12-31'
+GROUP BY product_category, region
+ORDER BY total_revenue DESC
+LIMIT 20;</code></pre>
+        </div>
+        <p><strong>BigQuery pricing:</strong> $5 per TB scanned. 1 TB free/month. No infrastructure to manage — truly serverless analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li><strong>SQL databases</strong> (RDS/Aurora) for transactional workloads requiring ACID compliance</li>
+      <li><strong>NoSQL</strong> (DynamoDB/Cosmos DB) for high-throughput key-value access with flexible schemas</li>
+      <li><strong>Data Warehouses</strong> (Redshift/BigQuery) for analytical queries across petabytes of data</li>
+      <li><strong>Caching</strong> (ElastiCache/Redis) for sub-millisecond reads on hot data</li>
+      <li>Use managed services — don't run databases on EC2 unless you have very specific requirements</li>
+      <li>Enable Multi-AZ and automated backups on all production databases</li>
+      <li>Choose your database based on <strong>access patterns</strong>, not just data structure</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

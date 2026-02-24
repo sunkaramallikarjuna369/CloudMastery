@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Services — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud AI Services</h1>
+    <p class="subtitle">Pre-Built AI APIs, Generative AI, LLMs, RAG, Vision, NLP & Speech — Intelligence as a Service</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>AI Services Landscape</h2>
+    <svg viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Spectrum bar -->
+      <defs><linearGradient id="aigrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#10b981"/><stop offset="100%" style="stop-color:#8b5cf6"/></linearGradient></defs>
+      <rect x="50" y="15" width="800" height="8" rx="4" fill="url(#aigrad)"/>
+      <text x="50" y="10" fill="#10b981" font-size="10" font-weight="700">No ML Expertise Needed</text>
+      <text x="850" y="10" text-anchor="end" fill="#8b5cf6" font-size="10" font-weight="700">Full ML Expertise</text>
+
+      <!-- Pre-Built APIs -->
+      <rect x="30" y="40" width="200" height="280" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="130" y="65" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">Pre-Built AI APIs</text>
+      <text x="130" y="82" text-anchor="middle" fill="#94a3b8" font-size="9">Just call the API</text>
+      <rect x="45" y="95" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="114" text-anchor="middle" fill="#6ee7b7" font-size="9">Vision: Rekognition, Vision AI</text>
+      <rect x="45" y="130" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="149" text-anchor="middle" fill="#6ee7b7" font-size="9">NLP: Comprehend, Language AI</text>
+      <rect x="45" y="165" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="184" text-anchor="middle" fill="#6ee7b7" font-size="9">Speech: Polly, Transcribe</text>
+      <rect x="45" y="200" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="219" text-anchor="middle" fill="#6ee7b7" font-size="9">Translation: Translate</text>
+      <rect x="45" y="235" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="254" text-anchor="middle" fill="#6ee7b7" font-size="9">Document: Textract, Form Recognizer</text>
+      <rect x="45" y="270" width="170" height="28" rx="6" fill="rgba(16,185,129,0.15)"/><text x="130" y="289" text-anchor="middle" fill="#6ee7b7" font-size="9">Search: Kendra, Cognitive Search</text>
+
+      <!-- Generative AI -->
+      <rect x="250" y="40" width="200" height="280" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <text x="350" y="65" text-anchor="middle" fill="#3b82f6" font-size="13" font-weight="700">Generative AI</text>
+      <text x="350" y="82" text-anchor="middle" fill="#94a3b8" font-size="9">Foundation models + RAG</text>
+      <rect x="265" y="95" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="114" text-anchor="middle" fill="#93c5fd" font-size="9">AWS Bedrock (Claude, Llama)</text>
+      <rect x="265" y="130" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="149" text-anchor="middle" fill="#93c5fd" font-size="9">Azure OpenAI (GPT-4, DALL-E)</text>
+      <rect x="265" y="165" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="184" text-anchor="middle" fill="#93c5fd" font-size="9">GCP Vertex AI (Gemini)</text>
+      <rect x="265" y="200" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="219" text-anchor="middle" fill="#93c5fd" font-size="9">RAG: Knowledge bases + vectors</text>
+      <rect x="265" y="235" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="254" text-anchor="middle" fill="#93c5fd" font-size="9">Agents: Bedrock Agents, Copilot</text>
+      <rect x="265" y="270" width="170" height="28" rx="6" fill="rgba(59,130,246,0.15)"/><text x="350" y="289" text-anchor="middle" fill="#93c5fd" font-size="9">Code Gen: CodeWhisperer, Copilot</text>
+
+      <!-- AutoML -->
+      <rect x="470" y="40" width="200" height="280" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="570" y="65" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">AutoML</text>
+      <text x="570" y="82" text-anchor="middle" fill="#94a3b8" font-size="9">Automated model building</text>
+      <rect x="485" y="95" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="114" text-anchor="middle" fill="#fbbf24" font-size="9">SageMaker Autopilot</text>
+      <rect x="485" y="130" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="149" text-anchor="middle" fill="#fbbf24" font-size="9">Vertex AutoML</text>
+      <rect x="485" y="165" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="184" text-anchor="middle" fill="#fbbf24" font-size="9">Azure AutoML</text>
+      <rect x="485" y="200" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="219" text-anchor="middle" fill="#fbbf24" font-size="9">Classification, Regression</text>
+      <rect x="485" y="235" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="254" text-anchor="middle" fill="#fbbf24" font-size="9">Image Classification</text>
+      <rect x="485" y="270" width="170" height="28" rx="6" fill="rgba(245,158,11,0.15)"/><text x="570" y="289" text-anchor="middle" fill="#fbbf24" font-size="9">NLP: Sentiment, NER</text>
+
+      <!-- Custom ML -->
+      <rect x="690" y="40" width="190" height="280" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="785" y="65" text-anchor="middle" fill="#8b5cf6" font-size="13" font-weight="700">Custom ML</text>
+      <text x="785" y="82" text-anchor="middle" fill="#94a3b8" font-size="9">Build your own models</text>
+      <rect x="705" y="95" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="114" text-anchor="middle" fill="#c4b5fd" font-size="9">SageMaker Training</text>
+      <rect x="705" y="130" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="149" text-anchor="middle" fill="#c4b5fd" font-size="9">Vertex AI Workbench</text>
+      <rect x="705" y="165" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="184" text-anchor="middle" fill="#c4b5fd" font-size="9">Azure ML Studio</text>
+      <rect x="705" y="200" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="219" text-anchor="middle" fill="#c4b5fd" font-size="9">PyTorch, TensorFlow, JAX</text>
+      <rect x="705" y="235" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="254" text-anchor="middle" fill="#c4b5fd" font-size="9">Distributed GPU Training</text>
+      <rect x="705" y="270" width="160" height="28" rx="6" fill="rgba(139,92,246,0.15)"/><text x="785" y="289" text-anchor="middle" fill="#c4b5fd" font-size="9">Fine-tuning LLMs</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Generative AI & RAG Pattern</h2>
+    <div class="two-col">
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — RAG with Bedrock + OpenSearch</span></div>
+          <pre><code>import boto3, json
+
+bedrock = boto3.client("bedrock-runtime")
+
+def rag_query(question, context_docs):
+    """RAG: Retrieve relevant docs, then generate."""
+    
+    # 1. Build context from retrieved documents
+    context = "\n".join([
+        f"Document {i+1}: {doc['text']}"
+        for i, doc in enumerate(context_docs)
+    ])
+    
+    # 2. Prompt with context
+    prompt = f"""Based on the following documents,
+answer the question accurately.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:"""
+    
+    # 3. Call foundation model (Claude)
+    response = bedrock.invoke_model(
+        modelId="anthropic.claude-3-sonnet-20240229-v1:0",
+        body=json.dumps({
+            "anthropic_version": "bedrock-2023-05-31",
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": 1024,
+            "temperature": 0.1,
+        })
+    )
+    
+    result = json.loads(response["body"].read())
+    return result["content"][0]["text"]</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Pre-Built AI APIs — Use Cases</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Category</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vision</strong></td><td>Rekognition</td><td>Computer Vision</td><td>Vision AI</td></tr>
+              <tr><td><strong>NLP</strong></td><td>Comprehend</td><td>Language Service</td><td>Natural Language</td></tr>
+              <tr><td><strong>Speech→Text</strong></td><td>Transcribe</td><td>Speech Service</td><td>Speech-to-Text</td></tr>
+              <tr><td><strong>Text→Speech</strong></td><td>Polly</td><td>Speech Service</td><td>Text-to-Speech</td></tr>
+              <tr><td><strong>Translation</strong></td><td>Translate</td><td>Translator</td><td>Translation AI</td></tr>
+              <tr><td><strong>Document AI</strong></td><td>Textract</td><td>Form Recognizer</td><td>Document AI</td></tr>
+              <tr><td><strong>Chatbot</strong></td><td>Lex</td><td>Bot Service</td><td>Dialogflow</td></tr>
+              <tr><td><strong>Search</strong></td><td>Kendra</td><td>Cognitive Search</td><td>Vertex Search</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Real Example: Document Processing</div>
+          <p><strong>Problem:</strong> Process 10,000 invoices/month<br>
+          <strong>Solution:</strong> S3 upload → Textract (extract fields) → Comprehend (classify) → DynamoDB (store) → QuickSight (dashboard)<br>
+          <strong>Result:</strong> 95% accuracy, 10 seconds per document, $0.01/page vs $2/page manual processing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Foundation Models & Agents</h2>
+    <div class="two-col">
+      <div>
+        <h3>Foundation Model Platforms</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Platform</th><th>Models</th><th>Key Features</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AWS Bedrock</strong></td><td>Claude, Llama, Titan, Mistral, Cohere</td><td>Serverless, knowledge bases, agents, guardrails</td></tr>
+              <tr><td><strong>Azure OpenAI</strong></td><td>GPT-4, GPT-4o, DALL-E, Whisper</td><td>Enterprise security, content filtering, fine-tuning</td></tr>
+              <tr><td><strong>GCP Vertex AI</strong></td><td>Gemini, PaLM 2, Imagen</td><td>Grounding, extensions, model garden</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>AI Agents</h3>
+        <div class="example-box">
+          <div class="example-title">What Are AI Agents?</div>
+          <p>AI agents are LLMs that can <strong>reason, plan, and take actions</strong> — calling APIs, querying databases, executing code. They go beyond Q&A to actually accomplish tasks.</p>
+          <ul>
+            <li><strong>Bedrock Agents:</strong> Action groups + knowledge bases</li>
+            <li><strong>Azure Copilot Studio:</strong> Enterprise copilots</li>
+            <li><strong>LangChain/LangGraph:</strong> Open-source agent framework</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3>Responsible AI & Guardrails</h3>
+        <div class="warning-box">
+          <div class="warning-title">Production AI Safety</div>
+          <ul>
+            <li><strong>Bedrock Guardrails:</strong> Block harmful content, enforce topics</li>
+            <li><strong>Azure Content Safety:</strong> Filter toxic content, detect jailbreaks</li>
+            <li><strong>Input validation:</strong> Sanitize prompts, prevent injection</li>
+            <li><strong>Output validation:</strong> Check for PII, hallucinations, bias</li>
+            <li><strong>Cost controls:</strong> Token limits, rate limiting, caching</li>
+          </ul>
+        </div>
+        <h3>Vector Databases for RAG</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Service</th><th>Provider</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OpenSearch Serverless</strong></td><td>AWS</td><td>Managed</td></tr>
+              <tr><td><strong>Aurora pgvector</strong></td><td>AWS</td><td>Extension</td></tr>
+              <tr><td><strong>Azure AI Search</strong></td><td>Azure</td><td>Managed</td></tr>
+              <tr><td><strong>Vertex Vector Search</strong></td><td>GCP</td><td>Managed</td></tr>
+              <tr><td><strong>Pinecone</strong></td><td>SaaS</td><td>Serverless</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>Start with <strong>pre-built AI APIs</strong> — vision, NLP, speech, translation — no ML expertise needed</li>
+      <li>Use <strong>Generative AI platforms</strong> (Bedrock/Azure OpenAI/Vertex) for LLM-powered applications</li>
+      <li>Implement <strong>RAG</strong> (Retrieval-Augmented Generation) — ground LLM responses in your data</li>
+      <li>Use <strong>vector databases</strong> (pgvector, OpenSearch, Pinecone) for semantic search in RAG</li>
+      <li>Build <strong>AI agents</strong> that can reason, plan, and take actions — not just answer questions</li>
+      <li>Always implement <strong>guardrails</strong> — content filtering, PII masking, prompt injection prevention</li>
+      <li>Use <strong>AutoML</strong> for tabular data — it often outperforms hand-tuned models</li>
+      <li>Fine-tune models only when needed — start with <strong>prompt engineering</strong>, then RAG, then fine-tuning</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>
