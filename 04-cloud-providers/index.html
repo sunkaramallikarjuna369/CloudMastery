@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Providers — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>The Big 3 Cloud Providers</h1>
+    <p class="subtitle">AWS vs Azure vs GCP — Services, Strengths & When to Choose Each</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">Comparison Guide</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Market Share & Positioning</h2>
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;margin:1em auto;display:block;">
+      <!-- AWS Bar -->
+      <rect x="100" y="40" width="520" height="50" rx="8" fill="rgba(255,153,0,0.3)" stroke="#ff9900" stroke-width="2"/>
+      <text x="90" y="70" text-anchor="end" fill="#ff9900" font-size="14" font-weight="700">AWS</text>
+      <text x="630" y="70" fill="#ff9900" font-size="14" font-weight="700">~32%</text>
+      <text x="360" y="70" text-anchor="middle" fill="#f1f5f9" font-size="11">$100B+ revenue | 200+ services | Pioneer since 2006</text>
+      <!-- Azure Bar -->
+      <rect x="100" y="110" width="380" height="50" rx="8" fill="rgba(0,120,212,0.3)" stroke="#0078d4" stroke-width="2"/>
+      <text x="90" y="140" text-anchor="end" fill="#0078d4" font-size="14" font-weight="700">Azure</text>
+      <text x="490" y="140" fill="#0078d4" font-size="14" font-weight="700">~23%</text>
+      <text x="290" y="140" text-anchor="middle" fill="#f1f5f9" font-size="11">Fastest growing | Enterprise DNA | Microsoft ecosystem</text>
+      <!-- GCP Bar -->
+      <rect x="100" y="180" width="200" height="50" rx="8" fill="rgba(66,133,244,0.3)" stroke="#4285f4" stroke-width="2"/>
+      <text x="90" y="210" text-anchor="end" fill="#4285f4" font-size="14" font-weight="700">GCP</text>
+      <text x="310" y="210" fill="#4285f4" font-size="14" font-weight="700">~12%</text>
+      <text x="200" y="210" text-anchor="middle" fill="#f1f5f9" font-size="11">Data & AI leader | Kubernetes creator</text>
+      <!-- Others -->
+      <rect x="100" y="250" width="130" height="40" rx="8" fill="rgba(148,163,184,0.2)" stroke="#64748b" stroke-width="1"/>
+      <text x="90" y="275" text-anchor="end" fill="#64748b" font-size="12">Others</text>
+      <text x="165" y="275" text-anchor="middle" fill="#94a3b8" font-size="10">Oracle, IBM, Alibaba, etc.</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>AWS — Amazon Web Services</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">The Superstore</div>
+      <p>If a cloud service exists, AWS has a version of it. Largest catalog (200+ services), biggest community, most mature.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Core Services</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Category</th><th>Service</th></tr></thead>
+            <tbody>
+              <tr><td>Compute</td><td>EC2, Lambda, Fargate, EKS</td></tr>
+              <tr><td>Storage</td><td>S3, EBS, EFS, Glacier</td></tr>
+              <tr><td>Database</td><td>RDS, Aurora, DynamoDB, Redshift</td></tr>
+              <tr><td>Networking</td><td>VPC, CloudFront, Route 53, ELB</td></tr>
+              <tr><td>AI/ML</td><td>SageMaker, Bedrock, Rekognition</td></tr>
+              <tr><td>DevOps</td><td>CodePipeline, CloudFormation</td></tr>
+              <tr><td>Security</td><td>IAM, GuardDuty, KMS, WAF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Best For</h3>
+        <ul>
+          <li><strong>Startups:</strong> Generous free tier, AWS Activate program</li>
+          <li><strong>Enterprise:</strong> Most compliance certifications</li>
+          <li><strong>Serverless:</strong> Lambda + API Gateway + DynamoDB stack</li>
+          <li><strong>Global apps:</strong> 33 regions, 450+ edge locations</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-title">Who Uses AWS?</div>
+          <p>Netflix, Airbnb, NASA, Samsung, BMW, Slack, Lyft, Epic Games</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Azure — Microsoft Azure</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">The Enterprise Partner</div>
+      <p>If your company runs on Microsoft (Active Directory, Office 365, SQL Server, .NET), Azure is the natural cloud extension. Seamless integration.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Core Services</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Category</th><th>Service</th></tr></thead>
+            <tbody>
+              <tr><td>Compute</td><td>VMs, Functions, AKS, App Service</td></tr>
+              <tr><td>Storage</td><td>Blob Storage, Managed Disks, Files</td></tr>
+              <tr><td>Database</td><td>Azure SQL, Cosmos DB, Synapse</td></tr>
+              <tr><td>Identity</td><td>Entra ID (Azure AD), B2C</td></tr>
+              <tr><td>AI/ML</td><td>Azure OpenAI, ML Studio, Cognitive Services</td></tr>
+              <tr><td>DevOps</td><td>Azure DevOps, GitHub Actions</td></tr>
+              <tr><td>Hybrid</td><td>Arc, Stack HCI, ExpressRoute</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Best For</h3>
+        <ul>
+          <li><strong>Enterprise IT:</strong> Active Directory integration, hybrid cloud</li>
+          <li><strong>.NET developers:</strong> First-class support for C#, ASP.NET</li>
+          <li><strong>Hybrid:</strong> Azure Arc manages on-prem + multi-cloud</li>
+          <li><strong>AI:</strong> Exclusive Azure OpenAI partnership</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-title">Who Uses Azure?</div>
+          <p>Walmart, Boeing, Samsung, HP, FedEx, LinkedIn, Adobe, Volkswagen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>GCP — Google Cloud Platform</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">The AI & Data Specialist</div>
+      <p>Built by the company that runs Google Search, YouTube, and Gmail. Their infrastructure handles 8.5 billion searches/day. Best-in-class for data analytics and AI.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Core Services</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Category</th><th>Service</th></tr></thead>
+            <tbody>
+              <tr><td>Compute</td><td>Compute Engine, Cloud Run, GKE</td></tr>
+              <tr><td>Storage</td><td>Cloud Storage, Persistent Disk</td></tr>
+              <tr><td>Database</td><td>Cloud SQL, Spanner, Firestore, Bigtable</td></tr>
+              <tr><td>Analytics</td><td>BigQuery, Dataflow, Dataproc, Pub/Sub</td></tr>
+              <tr><td>AI/ML</td><td>Vertex AI, Gemini API, TPUs</td></tr>
+              <tr><td>DevOps</td><td>Cloud Build, Artifact Registry</td></tr>
+              <tr><td>Kubernetes</td><td>GKE (creator of Kubernetes)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Best For</h3>
+        <ul>
+          <li><strong>Data Engineering:</strong> BigQuery is unmatched for analytics</li>
+          <li><strong>Kubernetes:</strong> GKE — created by Google, best managed K8s</li>
+          <li><strong>AI/ML:</strong> TPUs for training, Vertex AI for serving</li>
+          <li><strong>Cost:</strong> Sustained-use discounts, preemptible VMs</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-title">Who Uses GCP?</div>
+          <p>Spotify, Twitter/X, PayPal, Target, HSBC, Snap Inc, Deutsche Bank</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Service-by-Service Comparison</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Category</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VMs</strong></td><td>EC2</td><td>Virtual Machines</td><td>Compute Engine</td></tr>
+          <tr><td><strong>Serverless</strong></td><td>Lambda</td><td>Azure Functions</td><td>Cloud Functions</td></tr>
+          <tr><td><strong>Containers</strong></td><td>ECS / EKS / Fargate</td><td>AKS / Container Apps</td><td>GKE / Cloud Run</td></tr>
+          <tr><td><strong>Object Storage</strong></td><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr>
+          <tr><td><strong>SQL Database</strong></td><td>RDS / Aurora</td><td>Azure SQL</td><td>Cloud SQL / Spanner</td></tr>
+          <tr><td><strong>NoSQL</strong></td><td>DynamoDB</td><td>Cosmos DB</td><td>Firestore / Bigtable</td></tr>
+          <tr><td><strong>Data Warehouse</strong></td><td>Redshift</td><td>Synapse Analytics</td><td>BigQuery</td></tr>
+          <tr><td><strong>CDN</strong></td><td>CloudFront</td><td>Azure CDN / Front Door</td><td>Cloud CDN</td></tr>
+          <tr><td><strong>DNS</strong></td><td>Route 53</td><td>Azure DNS</td><td>Cloud DNS</td></tr>
+          <tr><td><strong>IAM</strong></td><td>IAM</td><td>Entra ID</td><td>Cloud IAM</td></tr>
+          <tr><td><strong>IaC</strong></td><td>CloudFormation</td><td>ARM / Bicep</td><td>Deployment Manager</td></tr>
+          <tr><td><strong>Monitoring</strong></td><td>CloudWatch</td><td>Azure Monitor</td><td>Cloud Monitoring</td></tr>
+          <tr><td><strong>AI Platform</strong></td><td>SageMaker / Bedrock</td><td>Azure OpenAI / ML</td><td>Vertex AI</td></tr>
+          <tr><td><strong>Message Queue</strong></td><td>SQS / SNS</td><td>Service Bus</td><td>Pub/Sub</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-7">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li><strong>AWS</strong> — Best overall breadth, largest ecosystem, default choice for most use cases</li>
+      <li><strong>Azure</strong> — Best for Microsoft shops, enterprise hybrid, and Azure OpenAI</li>
+      <li><strong>GCP</strong> — Best for data analytics (BigQuery), Kubernetes (GKE), and AI/ML (Vertex AI + TPUs)</li>
+      <li>Learn one deeply first (AWS recommended), then expand — concepts transfer across providers</li>
+      <li>Most organizations end up multi-cloud eventually — understand the mapping between services</li>
+      <li>Free tiers available on all three — experiment before committing</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

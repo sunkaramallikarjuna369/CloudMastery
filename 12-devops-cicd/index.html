@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps & CI/CD — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>DevOps & CI/CD</h1>
+    <p class="subtitle">Culture, Pipelines, GitOps & Automation — Ship Faster, Fail Less</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>What is DevOps?</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Factory Assembly Line</div>
+      <p>Before DevOps, developers threw code "over the wall" to operations. DevOps is like building a single assembly line where everyone works together — design, build, test, and deliver flow continuously.</p>
+    </div>
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Infinity loop representing DevOps -->
+      <ellipse cx="310" cy="140" rx="220" ry="100" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <ellipse cx="590" cy="140" rx="220" ry="100" fill="none" stroke="#10b981" stroke-width="3"/>
+      <!-- Dev side labels -->
+      <text x="180" y="100" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">PLAN</text>
+      <text x="140" y="155" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">CODE</text>
+      <text x="180" y="200" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">BUILD</text>
+      <text x="310" y="210" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">TEST</text>
+      <text x="310" y="80" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Dev</text>
+      <!-- Ops side labels -->
+      <text x="590" y="80" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Ops</text>
+      <text x="590" y="210" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">RELEASE</text>
+      <text x="720" y="200" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">DEPLOY</text>
+      <text x="760" y="155" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">OPERATE</text>
+      <text x="720" y="100" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">MONITOR</text>
+      <!-- Center -->
+      <text x="450" y="135" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="700">DevOps</text>
+      <text x="450" y="155" text-anchor="middle" fill="#94a3b8" font-size="10">Continuous Loop</text>
+    </svg>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Culture</h4>
+        <p>Break silos between Dev and Ops. Shared ownership, blameless postmortems, collaborative problem-solving.</p>
+      </div>
+      <div class="card">
+        <h4>Automation</h4>
+        <p>Automate everything: builds, tests, deployments, infrastructure. Manual processes are error-prone and slow.</p>
+      </div>
+      <div class="card">
+        <h4>Measurement</h4>
+        <p>Track DORA metrics: Deployment Frequency, Lead Time, Change Failure Rate, MTTR (Mean Time to Recovery).</p>
+      </div>
+      <div class="card">
+        <h4>Sharing</h4>
+        <p>Share knowledge, tools, and responsibilities. Everyone is responsible for quality, security, and reliability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>CI/CD Pipeline — From Commit to Production</h2>
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Pipeline stages -->
+      <rect x="20" y="60" width="110" height="60" rx="10" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/>
+      <text x="75" y="85" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">Commit</text>
+      <text x="75" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">git push</text>
+      <polygon points="135,90 155,90 155,75 175,90 155,105 155,90 135,90" fill="#3b82f6"/>
+
+      <rect x="180" y="60" width="110" height="60" rx="10" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="235" y="85" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="600">Build</text>
+      <text x="235" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">Docker build</text>
+      <polygon points="295,90 315,90 315,75 335,90 315,105 315,90 295,90" fill="#8b5cf6"/>
+
+      <rect x="340" y="60" width="110" height="60" rx="10" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+      <text x="395" y="85" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="600">Test</text>
+      <text x="395" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">Unit + Integration</text>
+      <polygon points="455,90 475,90 475,75 495,90 475,105 475,90 455,90" fill="#f59e0b"/>
+
+      <rect x="500" y="60" width="110" height="60" rx="10" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+      <text x="555" y="85" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Security Scan</text>
+      <text x="555" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">SAST + SCA</text>
+      <polygon points="615,90 635,90 635,75 655,90 635,105 635,90 615,90" fill="#10b981"/>
+
+      <rect x="660" y="60" width="110" height="60" rx="10" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2"/>
+      <text x="715" y="85" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="600">Deploy Staging</text>
+      <text x="715" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">Canary / Blue-Green</text>
+      <polygon points="775,90 795,90 795,75 815,90 795,105 795,90 775,90" fill="#ef4444"/>
+
+      <rect x="820" y="60" width="70" height="60" rx="10" fill="rgba(16,185,129,0.3)" stroke="#10b981" stroke-width="2"/>
+      <text x="855" y="85" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">PROD</text>
+      <text x="855" y="102" text-anchor="middle" fill="#94a3b8" font-size="8">Live!</text>
+
+      <text x="450" y="25" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="600">Continuous Integration → Continuous Delivery → Continuous Deployment</text>
+      <text x="235" y="155" text-anchor="middle" fill="#3b82f6" font-size="10">CI: Every commit triggers build + test</text>
+      <text x="555" y="155" text-anchor="middle" fill="#10b981" font-size="10">CD: Automated delivery to staging</text>
+      <text x="855" y="155" text-anchor="middle" fill="#ef4444" font-size="10">CD: Auto to prod</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>GitHub Actions — Pipeline Example</h2>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">YAML — .github/workflows/deploy.yml</span></div>
+      <pre><code>name: Build, Test & Deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run linting
+        run: ruff check .
+
+      - name: Run tests with coverage
+        run: pytest --cov=app --cov-report=xml tests/
+
+      - name: Build Docker image
+        run: docker build -t myapi:${{ github.sha }} .
+
+      - name: Push to ECR
+        if: github.ref == 'refs/heads/main'
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin $ECR_URI
+          docker tag myapi:${{ github.sha }} $ECR_URI/myapi:${{ github.sha }}
+          docker push $ECR_URI/myapi:${{ github.sha }}
+
+  deploy-staging:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to EKS staging
+        run: |
+          kubectl set image deployment/api api=$ECR_URI/myapi:${{ github.sha }} \
+            --namespace staging
+          kubectl rollout status deployment/api --namespace staging --timeout=300s
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production  # Requires manual approval
+    steps:
+      - name: Deploy to EKS production (canary)
+        run: |
+          kubectl set image deployment/api api=$ECR_URI/myapi:${{ github.sha }} \
+            --namespace production
+          kubectl rollout status deployment/api --namespace production</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Deployment Strategies</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Rolling Update</h4>
+        <p>Gradually replace old pods with new ones. Zero downtime. Default in Kubernetes.</p>
+        <p><strong>Risk:</strong> Low. <strong>Rollback:</strong> Reverse the rolling update.</p>
+      </div>
+      <div class="card card-aws">
+        <h4>Blue-Green</h4>
+        <p>Run two identical environments. Route traffic from Blue (old) to Green (new) instantly.</p>
+        <p><strong>Risk:</strong> Very low (instant rollback). <strong>Cost:</strong> 2x resources during deploy.</p>
+      </div>
+      <div class="card card-warning">
+        <h4>Canary</h4>
+        <p>Route 5% of traffic to new version. Monitor metrics. Gradually increase to 100% if healthy.</p>
+        <p><strong>Risk:</strong> Lowest. <strong>Best for:</strong> High-traffic production systems.</p>
+      </div>
+      <div class="card">
+        <h4>Feature Flags</h4>
+        <p>Deploy code with features hidden behind flags. Enable for specific users or percentages without redeploy.</p>
+        <p><strong>Tools:</strong> LaunchDarkly, Unleash, AWS AppConfig.</p>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>CI/CD Tool</th><th>Type</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GitHub Actions</strong></td><td>Cloud-hosted</td><td>GitHub repos, most popular</td></tr>
+          <tr><td><strong>GitLab CI</strong></td><td>Self-hosted / Cloud</td><td>GitLab repos, auto DevOps</td></tr>
+          <tr><td><strong>Jenkins</strong></td><td>Self-hosted</td><td>Legacy, highly customizable</td></tr>
+          <tr><td><strong>AWS CodePipeline</strong></td><td>AWS-native</td><td>All-AWS shops</td></tr>
+          <tr><td><strong>Azure DevOps</strong></td><td>Azure-native</td><td>Microsoft ecosystem</td></tr>
+          <tr><td><strong>ArgoCD</strong></td><td>GitOps</td><td>Kubernetes-native deployments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>DevOps is a <strong>culture</strong> (shared ownership) + <strong>automation</strong> (CI/CD pipelines)</li>
+      <li>CI = every commit triggers automated build + test. CD = automated delivery to production</li>
+      <li>Track DORA metrics: deploy frequency, lead time, failure rate, recovery time</li>
+      <li>Use canary or blue-green deployments for zero-downtime releases</li>
+      <li>Implement GitOps (ArgoCD/Flux) for Kubernetes — Git is the source of truth</li>
+      <li>Automate security scans (SAST, SCA, container scanning) in the pipeline</li>
+      <li>Elite teams deploy multiple times per day with &lt;15 min lead time and &lt;5% failure rate</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

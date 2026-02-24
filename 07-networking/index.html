@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Networking — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud Networking</h1>
+    <p class="subtitle">VPC, Subnets, Load Balancers, CDN & DNS — Building Your Digital Real Estate</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>VPC Architecture — Your Private Network</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: A Gated Community</div>
+      <p>A VPC is your private, fenced-off section of the cloud. You decide which buildings (servers) face the street (public subnet) and which are hidden behind locked doors (private subnet). Security guards (firewalls) check IDs at every entrance.</p>
+    </div>
+    <svg viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Internet -->
+      <rect x="300" y="10" width="300" height="40" rx="10" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2"/>
+      <text x="450" y="35" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">Internet</text>
+      <!-- Internet Gateway -->
+      <rect x="380" y="65" width="140" height="35" rx="8" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2"/>
+      <text x="450" y="87" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="600">Internet Gateway</text>
+      <line x1="450" y1="50" x2="450" y2="65" stroke="#f59e0b" stroke-width="2"/>
+      <!-- VPC Box -->
+      <rect x="30" y="115" width="840" height="320" rx="20" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8,4"/>
+      <text x="450" y="140" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">VPC: 10.0.0.0/16</text>
+      <!-- Public Subnet -->
+      <rect x="50" y="155" width="380" height="260" rx="14" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="2"/>
+      <text x="240" y="178" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">Public Subnet: 10.0.1.0/24</text>
+      <!-- ALB -->
+      <rect x="140" y="195" width="200" height="35" rx="8" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="1"/>
+      <text x="240" y="217" text-anchor="middle" fill="#93c5fd" font-size="11">Application Load Balancer</text>
+      <line x1="450" y1="100" x2="240" y2="195" stroke="#f59e0b" stroke-width="1.5"/>
+      <!-- NAT Gateway -->
+      <rect x="70" y="250" width="140" height="35" rx="8" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="1"/>
+      <text x="140" y="272" text-anchor="middle" fill="#f59e0b" font-size="10">NAT Gateway</text>
+      <!-- Web Servers -->
+      <rect x="80" y="310" width="130" height="35" rx="8" fill="rgba(59,130,246,0.15)"/><text x="145" y="332" text-anchor="middle" fill="#93c5fd" font-size="10">Web Server (EC2)</text>
+      <rect x="230" y="310" width="130" height="35" rx="8" fill="rgba(59,130,246,0.15)"/><text x="295" y="332" text-anchor="middle" fill="#93c5fd" font-size="10">Web Server (EC2)</text>
+      <line x1="240" y1="230" x2="145" y2="310" stroke="#3b82f6" stroke-width="1"/>
+      <line x1="240" y1="230" x2="295" y2="310" stroke="#3b82f6" stroke-width="1"/>
+      <!-- Bastion -->
+      <rect x="80" y="365" width="130" height="30" rx="8" fill="rgba(245,158,11,0.15)"/><text x="145" y="384" text-anchor="middle" fill="#fbbf24" font-size="10">Bastion Host (SSH)</text>
+      <!-- Private Subnet -->
+      <rect x="470" y="155" width="380" height="260" rx="14" fill="rgba(239,68,68,0.03)" stroke="#ef4444" stroke-width="2"/>
+      <text x="660" y="178" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="600">Private Subnet: 10.0.2.0/24</text>
+      <!-- App Servers -->
+      <rect x="500" y="200" width="140" height="35" rx="8" fill="rgba(139,92,246,0.15)"/><text x="570" y="222" text-anchor="middle" fill="#c4b5fd" font-size="10">App Server (ECS)</text>
+      <rect x="680" y="200" width="140" height="35" rx="8" fill="rgba(139,92,246,0.15)"/><text x="750" y="222" text-anchor="middle" fill="#c4b5fd" font-size="10">App Server (ECS)</text>
+      <!-- Database -->
+      <rect x="530" y="280" width="250" height="40" rx="8" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1"/>
+      <text x="655" y="305" text-anchor="middle" fill="#fbbf24" font-size="11">RDS PostgreSQL (Multi-AZ)</text>
+      <!-- ElastiCache -->
+      <rect x="570" y="340" width="160" height="35" rx="8" fill="rgba(16,185,129,0.15)"/><text x="650" y="362" text-anchor="middle" fill="#6ee7b7" font-size="10">ElastiCache (Redis)</text>
+      <!-- Connections -->
+      <line x1="430" y1="310" x2="500" y2="220" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="4,2"/>
+      <line x1="570" y1="235" x2="655" y2="280" stroke="#f59e0b" stroke-width="1"/>
+      <line x1="210" y1="260" x2="500" y2="220" stroke="#64748b" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="350" y="248" text-anchor="middle" fill="#64748b" font-size="8">NAT allows private→internet (outbound only)</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Security Groups & NACLs</h2>
+    <div class="comparison">
+      <div class="comparison-before">
+        <div class="comparison-label">NACLs (Subnet Level)</div>
+        <ul>
+          <li><strong>Stateless</strong> — must define both inbound AND outbound rules</li>
+          <li>Applied at subnet boundary</li>
+          <li>Rules processed in order (numbered)</li>
+          <li>Supports ALLOW and DENY rules</li>
+          <li>Default: allows all traffic</li>
+        </ul>
+      </div>
+      <div class="comparison-after">
+        <div class="comparison-label">Security Groups (Instance Level)</div>
+        <ul>
+          <li><strong>Stateful</strong> — return traffic automatically allowed</li>
+          <li>Applied to individual EC2/RDS instances</li>
+          <li>All rules evaluated together</li>
+          <li>Only ALLOW rules (implicit deny)</li>
+          <li>Default: deny all inbound</li>
+        </ul>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">Terraform — Security Groups</span></div>
+      <pre><code># Web server security group
+resource "aws_security_group" "web" {
+  name   = "web-sg"
+  vpc_id = aws_vpc.main.id
+
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]  # HTTPS from anywhere
+  }
+
+  ingress {
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    security_groups = [aws_security_group.bastion.id]  # SSH only from bastion
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]  # All outbound
+  }
+}
+
+# Database security group — only accepts traffic from app servers
+resource "aws_security_group" "db" {
+  name   = "db-sg"
+  vpc_id = aws_vpc.main.id
+
+  ingress {
+    from_port       = 5432
+    to_port         = 5432
+    protocol        = "tcp"
+    security_groups = [aws_security_group.app.id]  # Only from app tier
+  }
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Load Balancers & DNS</h2>
+    <div class="two-col">
+      <div>
+        <h3>Load Balancer Types</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Type</th><th>Layer</th><th>Use Case</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ALB</strong> (Application)</td><td>Layer 7 (HTTP)</td><td>Web apps, path/host routing, WebSocket</td></tr>
+              <tr><td><strong>NLB</strong> (Network)</td><td>Layer 4 (TCP/UDP)</td><td>High throughput, static IP, gaming</td></tr>
+              <tr><td><strong>GLB</strong> (Gateway)</td><td>Layer 3</td><td>Firewall appliances, IDS/IPS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Route 53 (DNS)</h3>
+        <ul>
+          <li><strong>Simple routing:</strong> One domain → one IP</li>
+          <li><strong>Weighted:</strong> 80% → v2, 20% → v3 (canary)</li>
+          <li><strong>Latency-based:</strong> Route to nearest region</li>
+          <li><strong>Failover:</strong> Primary → DR site on health check fail</li>
+          <li><strong>Geolocation:</strong> EU users → EU servers</li>
+        </ul>
+      </div>
+      <div>
+        <h3>CDN (CloudFront)</h3>
+        <div class="analogy-box">
+          <div class="analogy-title">Analogy: Global Mini-Warehouses</div>
+          <p>Your origin server is in Virginia. A user in Mumbai would experience 200ms latency. CloudFront caches your content at an edge location in Mumbai — reducing latency to 20ms.</p>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Real Example: Global SaaS</div>
+          <p>A SaaS platform uses:</p>
+          <ul>
+            <li><strong>Route 53</strong> — Latency-based routing to US and EU regions</li>
+            <li><strong>ALB</strong> — Path routing: /api → backend, /app → frontend</li>
+            <li><strong>CloudFront</strong> — Caches static assets (JS, CSS, images) at 450+ edge locations</li>
+            <li><strong>WAF</strong> — Attached to CloudFront to block SQL injection and DDoS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Networking Across Providers</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Concept</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Private Network</strong></td><td>VPC</td><td>VNet</td><td>VPC Network</td></tr>
+          <tr><td><strong>Firewall Rules</strong></td><td>Security Groups + NACLs</td><td>NSG</td><td>VPC Firewall Rules</td></tr>
+          <tr><td><strong>Load Balancer (L7)</strong></td><td>ALB</td><td>Application Gateway</td><td>HTTP(S) LB</td></tr>
+          <tr><td><strong>Load Balancer (L4)</strong></td><td>NLB</td><td>Load Balancer</td><td>Network LB</td></tr>
+          <tr><td><strong>CDN</strong></td><td>CloudFront</td><td>Azure CDN / Front Door</td><td>Cloud CDN</td></tr>
+          <tr><td><strong>DNS</strong></td><td>Route 53</td><td>Azure DNS</td><td>Cloud DNS</td></tr>
+          <tr><td><strong>VPN</strong></td><td>Site-to-Site VPN</td><td>VPN Gateway</td><td>Cloud VPN</td></tr>
+          <tr><td><strong>Dedicated Link</strong></td><td>Direct Connect</td><td>ExpressRoute</td><td>Cloud Interconnect</td></tr>
+          <tr><td><strong>API Gateway</strong></td><td>API Gateway</td><td>API Management</td><td>API Gateway / Apigee</td></tr>
+          <tr><td><strong>Service Mesh</strong></td><td>App Mesh</td><td>Service Fabric</td><td>Traffic Director</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="checklist">
+      <li>Always use private subnets for databases and internal services</li>
+      <li>Use NAT Gateway for outbound-only internet access from private subnets</li>
+      <li>Attach WAF to your ALB/CloudFront to block common web attacks</li>
+      <li>Use VPC Flow Logs for network auditing and troubleshooting</li>
+      <li>Implement VPC Peering or Transit Gateway for multi-VPC architectures</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

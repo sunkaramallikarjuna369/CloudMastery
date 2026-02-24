@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compute Services — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud Compute Services</h1>
+    <p class="subtitle">VMs, Containers, Serverless & HPC — Choosing the Right Compute for Every Workload</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Compute Spectrum</h2>
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <defs><linearGradient id="spectrum" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ef4444"/><stop offset="50%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#10b981"/></linearGradient></defs>
+      <rect x="50" y="100" width="800" height="8" rx="4" fill="url(#spectrum)"/>
+      <text x="50" y="85" fill="#ef4444" font-size="11" font-weight="600">More Control</text>
+      <text x="850" y="85" text-anchor="end" fill="#10b981" font-size="11" font-weight="600">Less Management</text>
+      <!-- Bare Metal -->
+      <circle cx="100" cy="104" r="12" fill="#ef4444"/>
+      <text x="100" y="145" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Bare Metal</text>
+      <text x="100" y="162" text-anchor="middle" fill="#94a3b8" font-size="9">Dedicated hardware</text>
+      <text x="100" y="177" text-anchor="middle" fill="#64748b" font-size="9">i3.metal, Bare Metal</text>
+      <!-- VMs -->
+      <circle cx="270" cy="104" r="12" fill="#f97316"/>
+      <text x="270" y="145" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Virtual Machines</text>
+      <text x="270" y="162" text-anchor="middle" fill="#94a3b8" font-size="9">Full OS control</text>
+      <text x="270" y="177" text-anchor="middle" fill="#64748b" font-size="9">EC2, Azure VMs, GCE</text>
+      <!-- Containers -->
+      <circle cx="450" cy="104" r="12" fill="#f59e0b"/>
+      <text x="450" y="145" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Containers</text>
+      <text x="450" y="162" text-anchor="middle" fill="#94a3b8" font-size="9">App-level isolation</text>
+      <text x="450" y="177" text-anchor="middle" fill="#64748b" font-size="9">ECS, AKS, GKE</text>
+      <!-- Container Serverless -->
+      <circle cx="620" cy="104" r="12" fill="#84cc16"/>
+      <text x="620" y="145" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Serverless Containers</text>
+      <text x="620" y="162" text-anchor="middle" fill="#94a3b8" font-size="9">No cluster management</text>
+      <text x="620" y="177" text-anchor="middle" fill="#64748b" font-size="9">Fargate, Cloud Run</text>
+      <!-- Functions -->
+      <circle cx="800" cy="104" r="12" fill="#10b981"/>
+      <text x="800" y="145" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Functions (FaaS)</text>
+      <text x="800" y="162" text-anchor="middle" fill="#94a3b8" font-size="9">Event-driven, per-ms billing</text>
+      <text x="800" y="177" text-anchor="middle" fill="#64748b" font-size="9">Lambda, Functions, CF</text>
+    </svg>
+    <p>Moving right on the spectrum: less infrastructure to manage, faster deployment, but less control over the underlying system.</p>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Virtual Machines — Deep Dive</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Renting a Full Apartment</div>
+      <p>A VM is like renting an apartment. You get the keys, furnish it however you want, install whatever software you need. Full control of the operating system.</p>
+    </div>
+    <h3>EC2 Instance Families</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Family</th><th>Optimized For</th><th>Use Case</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>t3/t4g</strong></td><td>General (burstable)</td><td>Dev/test, small web apps</td><td>t3.micro: 2 vCPU, 1 GB — $7/mo</td></tr>
+          <tr><td><strong>m5/m6i</strong></td><td>General purpose</td><td>Application servers, mid-size DBs</td><td>m6i.xlarge: 4 vCPU, 16 GB — $140/mo</td></tr>
+          <tr><td><strong>c5/c6i</strong></td><td>Compute optimized</td><td>Batch processing, ML inference</td><td>c6i.2xlarge: 8 vCPU, 16 GB</td></tr>
+          <tr><td><strong>r5/r6i</strong></td><td>Memory optimized</td><td>In-memory DBs, caching</td><td>r6i.xlarge: 4 vCPU, 32 GB</td></tr>
+          <tr><td><strong>p4/p5</strong></td><td>GPU (accelerated)</td><td>ML training, rendering</td><td>p5.48xlarge: 8x H100 GPUs</td></tr>
+          <tr><td><strong>i3/i4i</strong></td><td>Storage optimized</td><td>Data warehousing, Elasticsearch</td><td>i4i.xlarge: NVMe SSDs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Purchasing Options</h3>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>On-Demand</h4>
+        <p>Pay by the second. No commitment. Full price. <strong>Use for:</strong> unpredictable workloads, short-term.</p>
+      </div>
+      <div class="card card-success">
+        <h4>Reserved (1yr / 3yr)</h4>
+        <p>Up to <strong>72% discount</strong> for committing. <strong>Use for:</strong> steady-state production workloads.</p>
+      </div>
+      <div class="card card-warning">
+        <h4>Spot Instances</h4>
+        <p>Up to <strong>90% discount</strong> but can be interrupted with 2-min notice. <strong>Use for:</strong> batch jobs, ML training, CI/CD.</p>
+      </div>
+      <div class="card card-azure">
+        <h4>Savings Plans</h4>
+        <p>Commit to $/hour for 1–3 years. Flexible across instance families. <strong>Use for:</strong> variable but predictable usage.</p>
+      </div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">AWS CLI — Launch with User Data</span></div>
+      <pre><code># Launch EC2 with startup script
+aws ec2 run-instances \
+  --image-id ami-0c55b159cbfafe1f0 \
+  --instance-type t3.medium \
+  --key-name prod-key \
+  --user-data '#!/bin/bash
+    yum update -y
+    yum install -y docker
+    systemctl start docker
+    docker run -d -p 80:80 nginx' \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=WebServer}]'</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Auto Scaling — Elasticity in Action</h2>
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;margin:1em auto;display:block;">
+      <!-- Time axis -->
+      <line x1="80" y1="240" x2="750" y2="240" stroke="#64748b" stroke-width="1"/>
+      <text x="415" y="275" text-anchor="middle" fill="#64748b" font-size="11">Time of Day</text>
+      <text x="120" y="260" text-anchor="middle" fill="#64748b" font-size="9">6 AM</text>
+      <text x="280" y="260" text-anchor="middle" fill="#64748b" font-size="9">12 PM</text>
+      <text x="440" y="260" text-anchor="middle" fill="#64748b" font-size="9">6 PM</text>
+      <text x="600" y="260" text-anchor="middle" fill="#64748b" font-size="9">12 AM</text>
+      <text x="720" y="260" text-anchor="middle" fill="#64748b" font-size="9">6 AM</text>
+      <!-- Y axis -->
+      <line x1="80" y1="40" x2="80" y2="240" stroke="#64748b" stroke-width="1"/>
+      <text x="40" y="145" text-anchor="middle" fill="#64748b" font-size="10" transform="rotate(-90,40,145)">Instances</text>
+      <!-- Traffic curve -->
+      <path d="M120,200 C160,190 200,160 240,130 C280,100 320,60 360,50 C400,45 440,55 480,80 C520,110 560,150 600,180 C640,200 680,210 720,205" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <!-- Capacity line (over-provisioned) -->
+      <line x1="120" y1="40" x2="720" y2="40" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="730" y="44" fill="#ef4444" font-size="10">Over-provisioned (On-Prem)</text>
+      <!-- Auto-scaled area -->
+      <path d="M120,200 C160,190 200,160 240,130 C280,100 320,60 360,50 C400,45 440,55 480,80 C520,110 560,150 600,180 C640,200 680,210 720,205 L720,240 L120,240 Z" fill="rgba(59,130,246,0.15)"/>
+      <text x="360" y="160" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Auto Scaling matches demand</text>
+      <text x="360" y="30" text-anchor="middle" fill="#ef4444" font-size="10">Wasted capacity with fixed servers</text>
+    </svg>
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">AWS CLI — Auto Scaling Group</span></div>
+      <pre><code># Create Auto Scaling Group
+aws autoscaling create-auto-scaling-group \
+  --auto-scaling-group-name prod-asg \
+  --launch-template LaunchTemplateId=lt-abc123 \
+  --min-size 2 --max-size 20 --desired-capacity 4 \
+  --vpc-zone-identifier "subnet-east1a,subnet-east1b" \
+  --target-group-arns arn:aws:elasticloadbalancing:...
+
+# Add scaling policy: scale when CPU > 70%
+aws autoscaling put-scaling-policy \
+  --auto-scaling-group-name prod-asg \
+  --policy-name scale-on-cpu \
+  --policy-type TargetTrackingScaling \
+  --target-tracking-configuration '{
+    "PredefinedMetricSpecification": {"PredefinedMetricType": "ASGAverageCPUUtilization"},
+    "TargetValue": 70.0
+  }'</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Container Compute: ECS, EKS, Fargate, Cloud Run</h2>
+    <div class="two-col">
+      <div>
+        <h3>ECS (Elastic Container Service)</h3>
+        <p>AWS-native container orchestrator. Simpler than Kubernetes.</p>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">AWS CLI</span></div>
+          <pre><code># Create ECS Fargate service
+aws ecs create-service \
+  --cluster prod-cluster \
+  --service-name api-service \
+  --task-definition api-task:3 \
+  --desired-count 4 \
+  --launch-type FARGATE \
+  --network-configuration '{
+    "awsvpcConfiguration": {
+      "subnets": ["subnet-a","subnet-b"],
+      "securityGroups": ["sg-abc"],
+      "assignPublicIp": "ENABLED"
+    }
+  }'</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>When to Use What</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Service</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ECS + Fargate</strong></td><td>Simple container workloads, AWS-native</td></tr>
+              <tr><td><strong>EKS</strong></td><td>Complex K8s workloads, multi-cloud portability</td></tr>
+              <tr><td><strong>Cloud Run (GCP)</strong></td><td>Stateless containers, scale-to-zero</td></tr>
+              <tr><td><strong>AKS (Azure)</strong></td><td>K8s in Azure ecosystem</td></tr>
+              <tr><td><strong>App Runner</strong></td><td>Simplest container deploy (no K8s needed)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Real Example: Microservices Platform</div>
+          <p>An e-commerce platform runs 15 microservices on EKS. Each service auto-scales independently. The Order service scales to 50 pods during sales, while the Admin service stays at 2 pods.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Serverless Compute (Lambda, Functions, Cloud Functions)</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Hiring a Freelancer per Task</div>
+      <p>You don't maintain staff. When a request comes in, a worker appears, handles it in milliseconds, and disappears. You pay only for the execution time.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Lambda Pricing Example</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Requests/month</td><td>10 million</td></tr>
+              <tr><td>Duration per request</td><td>200ms</td></tr>
+              <tr><td>Memory</td><td>256 MB</td></tr>
+              <tr><td><strong>Monthly Cost</strong></td><td><strong>~$18.34</strong></td></tr>
+              <tr><td>Equivalent EC2 cost</td><td>~$150/month (always running)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — Lambda Function</span></div>
+          <pre><code>import json
+import boto3
+
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('Users')
+
+def lambda_handler(event, context):
+    """API Gateway -> Lambda -> DynamoDB"""
+    user_id = event['pathParameters']['id']
+    
+    result = table.get_item(Key={'userId': user_id})
+    
+    if 'Item' not in result:
+        return {'statusCode': 404,
+                'body': json.dumps({'error': 'Not found'})}
+    
+    return {
+        'statusCode': 200,
+        'body': json.dumps(result['Item']),
+        'headers': {'Content-Type': 'application/json'}
+    }</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-7">
+  <div class="slide-content">
+    <h2>Compute Decision Matrix</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Workload</th><th>Recommended</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Legacy Java app migration</td><td>EC2 (IaaS)</td><td>Full OS control, lift-and-shift</td></tr>
+          <tr><td>Modern microservices</td><td>EKS/GKE (Kubernetes)</td><td>Service mesh, scaling, portability</td></tr>
+          <tr><td>Simple REST API</td><td>Lambda + API Gateway</td><td>Zero management, pay per request</td></tr>
+          <tr><td>ML model training</td><td>EC2 p5 (GPU) or SageMaker</td><td>GPU power, distributed training</td></tr>
+          <tr><td>Batch data processing</td><td>Spot Instances or Fargate</td><td>Cost savings, fault-tolerant</td></tr>
+          <tr><td>Static website</td><td>S3 + CloudFront</td><td>No compute needed, pure CDN</td></tr>
+          <tr><td>Real-time event processing</td><td>Lambda + EventBridge</td><td>Event-driven, auto-scales to zero</td></tr>
+          <tr><td>High-traffic web app</td><td>ECS Fargate + ALB</td><td>Container scaling, no cluster mgmt</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="checklist">
+      <li>Start serverless (Lambda/Cloud Run) and move to containers/VMs only when you hit limits</li>
+      <li>Use Spot/Preemptible instances for fault-tolerant workloads — save up to 90%</li>
+      <li>Right-size instances continuously — most VMs are over-provisioned by 40%+</li>
+      <li>Use Graviton/ARM instances for 20-40% better price-performance</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

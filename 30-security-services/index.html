@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Services — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud Security Services</h1>
+    <p class="subtitle">IAM, WAF, KMS, Secrets, SIEM, CSPM, CWPP & Zero Trust — Defense in Depth</p>
+    <div class="meta">
+      <span class="meta-badge">Intermediate → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Defense in Depth — Security Layers</h2>
+    <svg viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Outermost ring: Edge/Perimeter -->
+      <rect x="30" y="20" width="840" height="310" rx="20" fill="rgba(239,68,68,0.05)" stroke="#ef4444" stroke-width="2"/>
+      <text x="450" y="42" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700">Layer 1: Edge / Perimeter — WAF, DDoS Protection, CDN Shield</text>
+
+      <!-- Network -->
+      <rect x="60" y="55" width="780" height="260" rx="16" fill="rgba(245,158,11,0.05)" stroke="#f59e0b" stroke-width="2"/>
+      <text x="450" y="75" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">Layer 2: Network — VPC, Security Groups, NACLs, PrivateLink</text>
+
+      <!-- Identity -->
+      <rect x="90" y="90" width="720" height="210" rx="14" fill="rgba(59,130,246,0.05)" stroke="#3b82f6" stroke-width="2"/>
+      <text x="450" y="110" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">Layer 3: Identity — IAM, SSO, MFA, Least Privilege, JIT Access</text>
+
+      <!-- Application -->
+      <rect x="120" y="125" width="660" height="160" rx="12" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="2"/>
+      <text x="450" y="145" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Layer 4: Application — Secrets Manager, Runtime Protection, SAST/DAST</text>
+
+      <!-- Data -->
+      <rect x="150" y="160" width="600" height="110" rx="10" fill="rgba(139,92,246,0.05)" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="450" y="180" text-anchor="middle" fill="#8b5cf6" font-size="12" font-weight="700">Layer 5: Data — KMS Encryption, Macie PII Detection, Backup</text>
+
+      <!-- Core: Detection & Response -->
+      <rect x="220" y="195" width="460" height="60" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="450" y="218" text-anchor="middle" fill="#06b6d4" font-size="13" font-weight="700">Detection & Response</text>
+      <text x="450" y="240" text-anchor="middle" fill="#67e8f9" font-size="10">GuardDuty | Security Hub | SIEM | CloudTrail | Incident Response</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Security Services by Category</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Category</th><th>AWS</th><th>Azure</th><th>GCP</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Identity (IAM)</strong></td><td>IAM, SSO, Organizations</td><td>Entra ID (Azure AD), PIM</td><td>Cloud IAM, Workforce Identity</td><td>Who can do what</td></tr>
+          <tr><td><strong>Network Security</strong></td><td>VPC, Security Groups, WAF</td><td>VNet, NSG, Front Door WAF</td><td>VPC, Cloud Armor</td><td>Network isolation & filtering</td></tr>
+          <tr><td><strong>DDoS Protection</strong></td><td>Shield (Standard/Advanced)</td><td>DDoS Protection</td><td>Cloud Armor</td><td>Volumetric attack defense</td></tr>
+          <tr><td><strong>Encryption (KMS)</strong></td><td>KMS, CloudHSM, ACM</td><td>Key Vault</td><td>Cloud KMS, HSM</td><td>Key management, TLS certs</td></tr>
+          <tr><td><strong>Secrets</strong></td><td>Secrets Manager, SSM</td><td>Key Vault Secrets</td><td>Secret Manager</td><td>Store credentials securely</td></tr>
+          <tr><td><strong>Threat Detection</strong></td><td>GuardDuty</td><td>Defender for Cloud</td><td>Security Command Center</td><td>Detect threats automatically</td></tr>
+          <tr><td><strong>CSPM</strong></td><td>Security Hub, Config</td><td>Defender CSPM</td><td>SCC Premium</td><td>Misconfiguration detection</td></tr>
+          <tr><td><strong>CWPP</strong></td><td>Inspector, GuardDuty EKS</td><td>Defender for Containers</td><td>Container Threat Detection</td><td>Workload protection</td></tr>
+          <tr><td><strong>SIEM</strong></td><td>Security Lake + OpenSearch</td><td>Microsoft Sentinel</td><td>Chronicle SIEM</td><td>Security event analysis</td></tr>
+          <tr><td><strong>Audit</strong></td><td>CloudTrail</td><td>Activity Log</td><td>Cloud Audit Logs</td><td>Who did what, when</td></tr>
+          <tr><td><strong>Data Security</strong></td><td>Macie (PII)</td><td>Purview (DLP)</td><td>DLP API</td><td>Sensitive data discovery</td></tr>
+          <tr><td><strong>Firewall</strong></td><td>Network Firewall</td><td>Azure Firewall</td><td>Cloud Firewall</td><td>Managed L3-L7 firewall</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Zero Trust & Practical Security</h2>
+    <div class="two-col">
+      <div>
+        <h3>Zero Trust Architecture</h3>
+        <div class="analogy-box">
+          <div class="analogy-title">Analogy: Airport Security</div>
+          <p>Traditional security = castle and moat (once inside, you're trusted). <strong>Zero Trust</strong> = airport security (verify everyone at every checkpoint, every time, regardless of where they came from). Never trust, always verify.</p>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Zero Trust Principles</div>
+          <ul>
+            <li><strong>Verify explicitly:</strong> Authenticate every request (mTLS, JWT, IAM)</li>
+            <li><strong>Least privilege:</strong> Minimal permissions, just-in-time access</li>
+            <li><strong>Assume breach:</strong> Segment networks, encrypt everything, monitor all</li>
+            <li><strong>Micro-segmentation:</strong> Service mesh (Istio) for pod-to-pod mTLS</li>
+            <li><strong>Device trust:</strong> Only managed/verified devices access resources</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Terraform — Security Baseline</span></div>
+          <pre><code># Enable GuardDuty threat detection
+resource "aws_guardduty_detector" "main" {
+  enable = true
+  datasources {
+    s3_logs { enable = true }
+    kubernetes { audit_logs { enable = true } }
+    malware_protection {
+      scan_ec2_instance_with_findings {
+        ebs_volumes { enable = true }
+      }
+    }
+  }
+}
+
+# Enable Security Hub
+resource "aws_securityhub_account" "main" {}
+resource "aws_securityhub_standards_subscription" "cis" {
+  standards_arn = "arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.4.0"
+}
+
+# CloudTrail — audit all API calls
+resource "aws_cloudtrail" "main" {
+  name                  = "org-trail"
+  s3_bucket_name        = aws_s3_bucket.trail.id
+  is_multi_region_trail = true
+  enable_logging        = true
+  enable_log_file_validation = true
+  kms_key_id            = aws_kms_key.trail.arn
+}</code></pre>
+        </div>
+        <div class="warning-box">
+          <div class="warning-title">Day-1 Security Checklist</div>
+          <ul>
+            <li>Enable CloudTrail in all regions</li>
+            <li>Enable GuardDuty for threat detection</li>
+            <li>Enable Security Hub with CIS benchmark</li>
+            <li>Enable MFA on all human accounts</li>
+            <li>Use SSO for all human access</li>
+            <li>Encrypt everything (EBS, S3, RDS) with KMS</li>
+            <li>Use Secrets Manager (never hardcode secrets)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>Implement <strong>Defense in Depth</strong> — multiple security layers (edge, network, identity, app, data)</li>
+      <li>Adopt <strong>Zero Trust</strong> — never trust, always verify, assume breach</li>
+      <li>Enable <strong>GuardDuty + Security Hub + CloudTrail</strong> from day 1 — non-negotiable</li>
+      <li>Use <strong>KMS</strong> for all encryption — at-rest and in-transit, with key rotation</li>
+      <li>Store secrets in <strong>Secrets Manager</strong> — never in code, env vars, or config files</li>
+      <li>Implement <strong>least privilege IAM</strong> — use IAM Access Analyzer to find unused permissions</li>
+      <li>Use <strong>WAF</strong> for all public-facing applications — protect against OWASP Top 10</li>
+      <li>Deploy <strong>CSPM</strong> (Security Hub/Defender) — find misconfigurations before attackers do</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

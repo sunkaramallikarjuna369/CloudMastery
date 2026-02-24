@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring & Observability — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Monitoring & Observability</h1>
+    <p class="subtitle">Metrics, Logs, Traces & Alerting — Seeing Inside Your Systems</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>The Three Pillars of Observability</h2>
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <rect x="20" y="20" width="270" height="280" rx="16" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <text x="155" y="55" text-anchor="middle" fill="#3b82f6" font-size="16" font-weight="700">Metrics</text>
+      <text x="155" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">"The Dashboard Gauges"</text>
+      <text x="155" y="110" text-anchor="middle" fill="#f1f5f9" font-size="11">Numerical measurements over time</text>
+      <text x="155" y="135" text-anchor="middle" fill="#f1f5f9" font-size="10">CPU%, Memory, Request Rate</text>
+      <text x="155" y="155" text-anchor="middle" fill="#f1f5f9" font-size="10">Error Rate, Latency P99</text>
+      <text x="155" y="185" text-anchor="middle" fill="#ff9900" font-size="10">AWS: CloudWatch Metrics</text>
+      <text x="155" y="205" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Azure Monitor</text>
+      <text x="155" y="225" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Cloud Monitoring</text>
+      <text x="155" y="255" text-anchor="middle" fill="#f59e0b" font-size="10">OSS: Prometheus + Grafana</text>
+      <text x="155" y="280" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Answers: WHAT is happening?</text>
+
+      <rect x="315" y="20" width="270" height="280" rx="16" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="450" y="55" text-anchor="middle" fill="#10b981" font-size="16" font-weight="700">Logs</text>
+      <text x="450" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">"The Black Box Recorder"</text>
+      <text x="450" y="110" text-anchor="middle" fill="#f1f5f9" font-size="11">Timestamped event records</text>
+      <text x="450" y="135" text-anchor="middle" fill="#f1f5f9" font-size="10">Application logs, access logs</text>
+      <text x="450" y="155" text-anchor="middle" fill="#f1f5f9" font-size="10">Error stack traces, audit trail</text>
+      <text x="450" y="185" text-anchor="middle" fill="#ff9900" font-size="10">AWS: CloudWatch Logs</text>
+      <text x="450" y="205" text-anchor="middle" fill="#0078d4" font-size="10">Azure: Log Analytics</text>
+      <text x="450" y="225" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Cloud Logging</text>
+      <text x="450" y="255" text-anchor="middle" fill="#f59e0b" font-size="10">OSS: ELK Stack / Loki</text>
+      <text x="450" y="280" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Answers: WHY did it happen?</text>
+
+      <rect x="610" y="20" width="270" height="280" rx="16" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="745" y="55" text-anchor="middle" fill="#8b5cf6" font-size="16" font-weight="700">Traces</text>
+      <text x="745" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">"The GPS Tracker"</text>
+      <text x="745" y="110" text-anchor="middle" fill="#f1f5f9" font-size="11">Request journey across services</text>
+      <text x="745" y="135" text-anchor="middle" fill="#f1f5f9" font-size="10">Distributed trace spans</text>
+      <text x="745" y="155" text-anchor="middle" fill="#f1f5f9" font-size="10">Latency breakdown per service</text>
+      <text x="745" y="185" text-anchor="middle" fill="#ff9900" font-size="10">AWS: X-Ray</text>
+      <text x="745" y="205" text-anchor="middle" fill="#0078d4" font-size="10">Azure: App Insights</text>
+      <text x="745" y="225" text-anchor="middle" fill="#4285f4" font-size="10">GCP: Cloud Trace</text>
+      <text x="745" y="255" text-anchor="middle" fill="#f59e0b" font-size="10">OSS: Jaeger / Zipkin / Tempo</text>
+      <text x="745" y="280" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Answers: WHERE is the bottleneck?</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Metrics & Dashboards</h2>
+    <div class="two-col">
+      <div>
+        <h3>Golden Signals (Google SRE)</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Signal</th><th>Metric</th><th>Alert Threshold</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Latency</strong></td><td>P50, P95, P99 response time</td><td>P99 > 500ms</td></tr>
+              <tr><td><strong>Traffic</strong></td><td>Requests per second</td><td>Sudden drop > 50%</td></tr>
+              <tr><td><strong>Errors</strong></td><td>5xx rate, error percentage</td><td>Error rate > 1%</td></tr>
+              <tr><td><strong>Saturation</strong></td><td>CPU, memory, disk, connections</td><td>CPU > 80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>RED Method (Microservices)</h3>
+        <ul>
+          <li><strong>R</strong>ate — requests per second</li>
+          <li><strong>E</strong>rrors — failed requests per second</li>
+          <li><strong>D</strong>uration — latency distribution</li>
+        </ul>
+      </div>
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Prometheus — Custom Metrics</span></div>
+          <pre><code>from prometheus_client import (
+    Counter, Histogram, start_http_server
+)
+
+# Define metrics
+REQUEST_COUNT = Counter(
+    'http_requests_total',
+    'Total HTTP requests',
+    ['method', 'endpoint', 'status']
+)
+
+REQUEST_LATENCY = Histogram(
+    'http_request_duration_seconds',
+    'Request latency in seconds',
+    ['method', 'endpoint'],
+    buckets=[0.01, 0.05, 0.1, 0.5, 1, 5]
+)
+
+# Instrument your code
+@app.middleware("http")
+async def metrics_middleware(request, call_next):
+    start = time.time()
+    response = await call_next(request)
+    duration = time.time() - start
+
+    REQUEST_COUNT.labels(
+        method=request.method,
+        endpoint=request.url.path,
+        status=response.status_code
+    ).inc()
+
+    REQUEST_LATENCY.labels(
+        method=request.method,
+        endpoint=request.url.path
+    ).observe(duration)
+
+    return response</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Structured Logging & Distributed Tracing</h2>
+    <div class="two-col">
+      <div>
+        <h3>Structured Logging (JSON)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — Structured Logging</span></div>
+          <pre><code>import structlog
+import logging
+
+# Configure structured logging
+structlog.configure(
+    processors=[
+        structlog.processors.TimeStamper(fmt="iso"),
+        structlog.processors.JSONRenderer()
+    ]
+)
+
+logger = structlog.get_logger()
+
+# Output: structured JSON (machine-parseable)
+logger.info("order_created",
+    order_id="ORD-12345",
+    user_id="USR-789",
+    amount=99.99,
+    items=3,
+    trace_id="abc-xyz-123"
+)
+# {"event": "order_created",
+#  "order_id": "ORD-12345",
+#  "timestamp": "2026-02-24T13:00:00Z",
+#  "trace_id": "abc-xyz-123", ...}</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Distributed Tracing with OpenTelemetry</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — OpenTelemetry</span></div>
+          <pre><code>from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import (
+    BatchSpanProcessor
+)
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import (
+    OTLPSpanExporter
+)
+
+# Setup tracing
+provider = TracerProvider()
+processor = BatchSpanProcessor(
+    OTLPSpanExporter(endpoint="otel-collector:4317")
+)
+provider.add_span_processor(processor)
+trace.set_tracer_provider(provider)
+
+tracer = trace.get_tracer("order-service")
+
+# Create spans for each operation
+async def create_order(order_data):
+    with tracer.start_as_current_span("create_order"):
+        with tracer.start_as_current_span("validate"):
+            validate(order_data)
+        with tracer.start_as_current_span("save_to_db"):
+            await db.save(order_data)
+        with tracer.start_as_current_span("send_event"):
+            await queue.publish(order_data)</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Alerting Strategy</h2>
+    <div class="warning-box">
+      <div class="warning-title">Alert Fatigue is Real</div>
+      <p>If your team gets 500 alerts/day, they'll ignore all of them. Only alert on conditions that require immediate human action. Everything else goes to a dashboard.</p>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Severity</th><th>Response</th><th>Example</th><th>SLA</th></tr></thead>
+        <tbody>
+          <tr><td><strong>P1 — Critical</strong></td><td>Page on-call immediately</td><td>Service down, data loss risk</td><td>&lt; 15 min response</td></tr>
+          <tr><td><strong>P2 — Major</strong></td><td>Page during business hours</td><td>Degraded performance, partial outage</td><td>&lt; 1 hour</td></tr>
+          <tr><td><strong>P3 — Minor</strong></td><td>Create ticket, fix next sprint</td><td>Non-critical service degraded</td><td>&lt; 24 hours</td></tr>
+          <tr><td><strong>P4 — Info</strong></td><td>Dashboard/log only</td><td>Elevated latency, capacity warning</td><td>Next review cycle</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Observability Stack (OSS)</h4>
+        <p><strong>Prometheus</strong> (metrics) + <strong>Grafana</strong> (dashboards) + <strong>Loki</strong> (logs) + <strong>Tempo</strong> (traces) + <strong>AlertManager</strong> (alerts)</p>
+      </div>
+      <div class="card card-aws">
+        <h4>AWS Stack</h4>
+        <p><strong>CloudWatch</strong> (metrics + logs + alarms) + <strong>X-Ray</strong> (traces) + <strong>SNS</strong> (notifications) + <strong>EventBridge</strong> (events)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-6">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li><strong>Three Pillars:</strong> Metrics (WHAT), Logs (WHY), Traces (WHERE) — you need all three</li>
+      <li>Use Golden Signals (Latency, Traffic, Errors, Saturation) for infrastructure monitoring</li>
+      <li>Use RED method (Rate, Errors, Duration) for microservice monitoring</li>
+      <li>Always use structured logging (JSON) — unstructured logs are unsearchable at scale</li>
+      <li>Implement distributed tracing with OpenTelemetry — the emerging standard</li>
+      <li>Alert on symptoms (high error rate), not causes (high CPU) — reduce false positives</li>
+      <li>Avoid alert fatigue — only page for P1/P2, everything else is tickets or dashboards</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

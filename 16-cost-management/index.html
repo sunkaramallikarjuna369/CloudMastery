@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Cost Management — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Cloud Cost Management</h1>
+    <p class="subtitle">FinOps, Reserved Instances, Savings Plans & Optimization — Stop the Cloud Bill Shock</p>
+    <div class="meta">
+      <span class="meta-badge">Beginner → Expert</span>
+      <span class="meta-badge">AWS / Azure / GCP</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>The FinOps Framework</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Electricity Bill at Home</div>
+      <p>Imagine leaving every light, TV, and heater on 24/7 because "we can afford it." That's what most companies do with cloud. FinOps is like installing smart meters and teaching everyone to turn off what they don't use.</p>
+    </div>
+    <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;margin:1em auto;display:block;">
+      <!-- FinOps Cycle -->
+      <circle cx="400" cy="130" r="100" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <text x="400" y="135" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">FinOps</text>
+      <!-- Inform -->
+      <circle cx="300" cy="60" r="40" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/>
+      <text x="300" y="55" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="700">Inform</text>
+      <text x="300" y="72" text-anchor="middle" fill="#94a3b8" font-size="8">Visibility &amp; Allocation</text>
+      <!-- Optimize -->
+      <circle cx="500" cy="60" r="40" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+      <text x="500" y="55" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Optimize</text>
+      <text x="500" y="72" text-anchor="middle" fill="#94a3b8" font-size="8">Right-size &amp; Save</text>
+      <!-- Operate -->
+      <circle cx="400" cy="210" r="40" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+      <text x="400" y="205" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">Operate</text>
+      <text x="400" y="222" text-anchor="middle" fill="#94a3b8" font-size="8">Governance &amp; Policy</text>
+      <!-- Arrows -->
+      <path d="M335 45 Q400 20 465 45" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M530 85 Q530 150 440 200" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M360 210 Q280 180 275 100" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Inform</h4>
+        <p>Tag every resource. Track costs by team, project, and environment. Use Cost Explorer and budgets.</p>
+      </div>
+      <div class="card">
+        <h4>Optimize</h4>
+        <p>Right-size instances, use spot/preemptible, buy reservations, delete unused resources.</p>
+      </div>
+      <div class="card">
+        <h4>Operate</h4>
+        <p>Set budgets, automate shutdowns, implement governance policies, regular cost reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Cost Optimization Strategies</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Strategy</th><th>Savings</th><th>Effort</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Right-sizing</strong></td><td>20-40%</td><td>Low</td><td>Downsize m5.2xlarge → m5.xlarge (CPU avg 15%)</td></tr>
+          <tr><td><strong>Reserved Instances</strong></td><td>30-60%</td><td>Low</td><td>1-year RI for steady-state databases</td></tr>
+          <tr><td><strong>Savings Plans</strong></td><td>30-72%</td><td>Low</td><td>Commit $10/hr compute spend for 1 year</td></tr>
+          <tr><td><strong>Spot Instances</strong></td><td>60-90%</td><td>Medium</td><td>Batch jobs, CI/CD runners, dev environments</td></tr>
+          <tr><td><strong>Auto-scaling</strong></td><td>20-50%</td><td>Medium</td><td>Scale down nights/weekends (non-prod)</td></tr>
+          <tr><td><strong>Serverless</strong></td><td>40-70%</td><td>High</td><td>Replace always-on EC2 with Lambda for sporadic loads</td></tr>
+          <tr><td><strong>Storage tiering</strong></td><td>50-80%</td><td>Low</td><td>S3 Intelligent-Tiering, move old data to Glacier</td></tr>
+          <tr><td><strong>Delete waste</strong></td><td>10-30%</td><td>Low</td><td>Unattached EBS volumes, old snapshots, idle LBs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example-box">
+      <div class="example-title">Real Savings Example: E-commerce Platform</div>
+      <p><strong>Before:</strong> $50,000/month — all on-demand, oversized instances, no lifecycle policies.<br>
+      <strong>After:</strong> $18,000/month — right-sized (30%), RIs for prod DB (40%), spot for batch jobs (70%), S3 lifecycle rules (60%), shut down dev nights/weekends (65%). <strong>Total: 64% savings.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>Tagging Strategy & Cost Allocation</h2>
+    <div class="two-col">
+      <div>
+        <h3>Required Tags (Enforce via SCP)</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Terraform — Tagging</span></div>
+          <pre><code># Default tags for all resources
+provider "aws" {
+  region = "us-east-1"
+  default_tags {
+    tags = {
+      Environment = var.env        # prod/staging/dev
+      Team        = var.team        # platform/data/frontend
+      Project     = var.project     # order-service
+      CostCenter  = var.cost_center # CC-1234
+      ManagedBy   = "terraform"
+      Owner       = var.owner_email
+    }
+  }
+}
+
+# Budget alert
+resource "aws_budgets_budget" "monthly" {
+  name         = "monthly-budget"
+  budget_type  = "COST"
+  limit_amount = "20000"
+  limit_unit   = "USD"
+  time_unit    = "MONTHLY"
+
+  notification {
+    comparison_operator = "GREATER_THAN"
+    threshold           = 80
+    threshold_type      = "PERCENTAGE"
+    notification_type   = "FORECASTED"
+    subscriber_email_addresses = [
+      "cloud-team@company.com"
+    ]
+  }
+}</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Cost Tools by Provider</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Feature</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+            <tbody>
+              <tr><td>Cost Dashboard</td><td>Cost Explorer</td><td>Cost Analysis</td><td>Billing Reports</td></tr>
+              <tr><td>Budgets</td><td>AWS Budgets</td><td>Azure Budgets</td><td>Budget Alerts</td></tr>
+              <tr><td>Recommendations</td><td>Trusted Advisor</td><td>Azure Advisor</td><td>Recommender</td></tr>
+              <tr><td>Reserved</td><td>RI / Savings Plans</td><td>Reservations</td><td>CUDs</td></tr>
+              <tr><td>Anomaly Detection</td><td>Cost Anomaly Detection</td><td>Anomaly Alerts</td><td>Cost Anomaly</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warning-box">
+          <div class="warning-title">Cost Governance Rules</div>
+          <ul>
+            <li>Enforce tagging via AWS Organizations SCP</li>
+            <li>Set budget alerts at 50%, 80%, 100% thresholds</li>
+            <li>Auto-stop dev/staging resources outside business hours</li>
+            <li>Review Trusted Advisor weekly for waste</li>
+            <li>Require cost estimate in PR for infra changes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li><strong>Tag everything</strong> — you can't optimize what you can't measure</li>
+      <li>Right-size first (20-40% savings) — most instances are over-provisioned</li>
+      <li>Use Reserved Instances or Savings Plans for steady-state workloads (30-72% savings)</li>
+      <li>Use Spot Instances for fault-tolerant workloads (60-90% savings)</li>
+      <li>Implement S3 lifecycle policies — move cold data to Glacier automatically</li>
+      <li>Shut down non-production environments outside business hours</li>
+      <li>Set budget alerts and review costs weekly — surprises are expensive</li>
+      <li>Consider serverless for sporadic workloads — zero cost when idle</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

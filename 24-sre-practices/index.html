@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRE Practices — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Site Reliability Engineering (SRE)</h1>
+    <p class="subtitle">SLIs, SLOs, Error Budgets, Toil Reduction & Incident Management — Google's Approach to Operations</p>
+    <div class="meta">
+      <span class="meta-badge">Intermediate → Expert</span>
+      <span class="meta-badge">Multi-Cloud</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>SLIs, SLOs & Error Budgets</h2>
+    <div class="analogy-box">
+      <div class="analogy-title">Analogy: Speed Limit</div>
+      <p><strong>SLI</strong> (Service Level Indicator) = your speedometer reading. <strong>SLO</strong> (Service Level Objective) = the speed limit you set for yourself. <strong>Error Budget</strong> = how many times you can go over the limit before losing your license. <strong>SLA</strong> = the legal contract with consequences if you break the limit too often.</p>
+    </div>
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- SLI -->
+      <rect x="30" y="20" width="200" height="120" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <text x="130" y="50" text-anchor="middle" fill="#3b82f6" font-size="14" font-weight="700">SLI</text>
+      <text x="130" y="70" text-anchor="middle" fill="#f1f5f9" font-size="10">Service Level Indicator</text>
+      <text x="130" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">What you measure</text>
+      <text x="130" y="110" text-anchor="middle" fill="#93c5fd" font-size="9">Latency: P99 &lt; 200ms</text>
+      <text x="130" y="125" text-anchor="middle" fill="#93c5fd" font-size="9">Availability: success rate</text>
+
+      <!-- Arrow -->
+      <line x1="230" y1="80" x2="270" y2="80" stroke="#64748b" stroke-width="2"/>
+      <polygon points="270,75 280,80 270,85" fill="#64748b"/>
+
+      <!-- SLO -->
+      <rect x="280" y="20" width="200" height="120" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="380" y="50" text-anchor="middle" fill="#10b981" font-size="14" font-weight="700">SLO</text>
+      <text x="380" y="70" text-anchor="middle" fill="#f1f5f9" font-size="10">Service Level Objective</text>
+      <text x="380" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Target you set internally</text>
+      <text x="380" y="110" text-anchor="middle" fill="#6ee7b7" font-size="9">99.9% availability</text>
+      <text x="380" y="125" text-anchor="middle" fill="#6ee7b7" font-size="9">= 43 min downtime/month</text>
+
+      <!-- Arrow -->
+      <line x1="480" y1="80" x2="520" y2="80" stroke="#64748b" stroke-width="2"/>
+      <polygon points="520,75 530,80 520,85" fill="#64748b"/>
+
+      <!-- Error Budget -->
+      <rect x="530" y="20" width="200" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="630" y="50" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">Error Budget</text>
+      <text x="630" y="70" text-anchor="middle" fill="#f1f5f9" font-size="10">100% - SLO = Budget</text>
+      <text x="630" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Acceptable unreliability</text>
+      <text x="630" y="110" text-anchor="middle" fill="#fbbf24" font-size="9">0.1% = budget for change</text>
+      <text x="630" y="125" text-anchor="middle" fill="#fbbf24" font-size="9">Spend it on deployments</text>
+
+      <!-- SLA below -->
+      <rect x="280" y="165" width="350" height="90" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+      <text x="455" y="195" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="700">SLA (Service Level Agreement)</text>
+      <text x="455" y="215" text-anchor="middle" fill="#f1f5f9" font-size="10">External contract with customers — with financial penalties</text>
+      <text x="455" y="235" text-anchor="middle" fill="#fca5a5" font-size="9">Always set SLO stricter than SLA (SLO: 99.95% → SLA: 99.9%)</text>
+    </svg>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Availability</th><th>Monthly Downtime</th><th>Annual Downtime</th><th>Typical Use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>99%</strong> (two 9s)</td><td>7.3 hours</td><td>3.65 days</td><td>Internal tools</td></tr>
+          <tr><td><strong>99.9%</strong> (three 9s)</td><td>43 minutes</td><td>8.77 hours</td><td>Business apps</td></tr>
+          <tr><td><strong>99.95%</strong></td><td>22 minutes</td><td>4.38 hours</td><td>E-commerce</td></tr>
+          <tr><td><strong>99.99%</strong> (four 9s)</td><td>4.3 minutes</td><td>52.6 minutes</td><td>Financial systems</td></tr>
+          <tr><td><strong>99.999%</strong> (five 9s)</td><td>26 seconds</td><td>5.26 minutes</td><td>Emergency services</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Toil Elimination & Automation</h2>
+    <div class="two-col">
+      <div>
+        <h3>What is Toil?</h3>
+        <div class="warning-box">
+          <div class="warning-title">Toil = Manual, repetitive, automatable operational work</div>
+          <ul>
+            <li><strong>Manual:</strong> Running scripts by hand instead of automation</li>
+            <li><strong>Repetitive:</strong> Doing the same thing over and over</li>
+            <li><strong>Automatable:</strong> A machine could do it</li>
+            <li><strong>No lasting value:</strong> Doesn't improve the system permanently</li>
+            <li><strong>Scales linearly:</strong> More users = more toil</li>
+          </ul>
+          <p>Google's rule: SRE teams should spend &lt;50% time on toil. If toil exceeds 50%, stop feature work and automate.</p>
+        </div>
+        <h3>Toil Reduction Examples</h3>
+        <ul>
+          <li>Manual certificate rotation → <strong>cert-manager</strong> (auto-renew)</li>
+          <li>Manual scaling → <strong>HPA/KEDA</strong> (autoscaling)</li>
+          <li>Manual deployments → <strong>ArgoCD/Flux</strong> (GitOps)</li>
+          <li>Manual incident response → <strong>PagerDuty + Runbooks</strong></li>
+          <li>Manual access requests → <strong>Teleport/Boundary</strong> (JIT access)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Incident Management</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Incident Lifecycle</span></div>
+          <pre><code>1. DETECT
+   → Automated monitoring alerts
+   → PagerDuty/OpsGenie notification
+   
+2. RESPOND  
+   → On-call engineer acknowledges
+   → Start incident channel (#inc-2024-001)
+   → Assign Incident Commander (IC)
+   
+3. MITIGATE
+   → Rollback if deployment-related
+   → Scale up if load-related
+   → Failover if region-related
+   
+4. RESOLVE
+   → Root cause identified
+   → Permanent fix deployed
+   → Monitoring updated
+   
+5. LEARN
+   → Blameless postmortem within 48h
+   → Action items with owners & deadlines
+   → Share learnings across teams</code></pre>
+        </div>
+        <div class="example-box">
+          <div class="example-title">Blameless Postmortem Template</div>
+          <p><strong>Summary:</strong> What happened<br>
+          <strong>Impact:</strong> Users affected, duration<br>
+          <strong>Timeline:</strong> Detection → Mitigation → Resolution<br>
+          <strong>Root Cause:</strong> Why it happened<br>
+          <strong>Action Items:</strong> Prevent recurrence</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>SRE Tools & Practices</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Practice</th><th>Tools</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Monitoring</strong></td><td>Prometheus, Grafana, Datadog, CloudWatch</td><td>SLI measurement, alerting</td></tr>
+          <tr><td><strong>Incident Management</strong></td><td>PagerDuty, OpsGenie, FireHydrant</td><td>On-call, escalation, postmortems</td></tr>
+          <tr><td><strong>Chaos Engineering</strong></td><td>AWS FIS, Gremlin, LitmusChaos</td><td>Test resilience proactively</td></tr>
+          <tr><td><strong>Capacity Planning</strong></td><td>Prometheus forecasting, CloudWatch anomalies</td><td>Prevent capacity failures</td></tr>
+          <tr><td><strong>Change Management</strong></td><td>ArgoCD, Flux, Spinnaker</td><td>Safe deployments with canary/rollback</td></tr>
+          <tr><td><strong>Configuration Mgmt</strong></td><td>Terraform, Crossplane, Pulumi</td><td>Infrastructure as Code</td></tr>
+          <tr><td><strong>Runbooks</strong></td><td>Confluence, Notion, GitHub Wiki</td><td>Step-by-step incident procedures</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example-box">
+      <div class="example-title">SRE vs DevOps</div>
+      <p><strong>DevOps</strong> is the philosophy/culture — break down silos between dev and ops.<br>
+      <strong>SRE</strong> is one implementation of DevOps — with specific practices like error budgets, SLOs, and toil management.<br>
+      As Google says: <em>"SRE implements DevOps."</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>Define <strong>SLIs</strong> (what you measure), <strong>SLOs</strong> (your target), and <strong>Error Budgets</strong> (acceptable unreliability)</li>
+      <li>Set SLOs <strong>stricter than SLAs</strong> — build a buffer before you owe customers money</li>
+      <li>Use <strong>error budgets</strong> to balance reliability with feature velocity</li>
+      <li>Keep <strong>toil below 50%</strong> — automate repetitive operational work</li>
+      <li>Run <strong>blameless postmortems</strong> after every incident — focus on systems, not people</li>
+      <li>Practice <strong>Chaos Engineering</strong> — test failures before they happen</li>
+      <li>Implement <strong>progressive delivery</strong> (canary/blue-green) for safe deployments</li>
+      <li>SRE implements DevOps — with concrete practices like error budgets and SLO-driven development</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>

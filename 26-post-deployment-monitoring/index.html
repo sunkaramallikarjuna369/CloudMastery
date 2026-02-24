@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Deployment Monitoring — CloudMastery</title>
+<link rel="stylesheet" href="../assets/css/presentation.css">
+</head>
+<body>
+<div class="slides-container">
+
+<section class="slide slide-title" id="slide-1">
+  <div class="slide-content">
+    <h1>Post-Deployment Monitoring</h1>
+    <p class="subtitle">Health Checks, Canary Deployments, Rollback Triggers, APM & Real-User Monitoring</p>
+    <div class="meta">
+      <span class="meta-badge">Intermediate → Expert</span>
+      <span class="meta-badge">Multi-Cloud</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="slide-content">
+    <h2>Post-Deploy Verification Pipeline</h2>
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;margin:1em auto;display:block;">
+      <!-- Deploy -->
+      <rect x="20" y="40" width="130" height="70" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <text x="85" y="68" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">Deploy</text>
+      <text x="85" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">Push to production</text>
+
+      <!-- Health Check -->
+      <rect x="170" y="40" width="130" height="70" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="235" y="68" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Health Check</text>
+      <text x="235" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">Liveness + Readiness</text>
+
+      <!-- Smoke Tests -->
+      <rect x="320" y="40" width="130" height="70" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <text x="385" y="68" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">Smoke Tests</text>
+      <text x="385" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">Critical path tests</text>
+
+      <!-- Canary -->
+      <rect x="470" y="40" width="130" height="70" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="535" y="68" text-anchor="middle" fill="#8b5cf6" font-size="12" font-weight="700">Canary Analysis</text>
+      <text x="535" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">5% → 25% → 100%</text>
+
+      <!-- Monitor -->
+      <rect x="620" y="40" width="130" height="70" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="685" y="68" text-anchor="middle" fill="#06b6d4" font-size="12" font-weight="700">Monitor</text>
+      <text x="685" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">Metrics + Alerts</text>
+
+      <!-- Validate -->
+      <rect x="770" y="40" width="110" height="70" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+      <text x="825" y="68" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Validate</text>
+      <text x="825" y="88" text-anchor="middle" fill="#94a3b8" font-size="9">SLO compliance</text>
+
+      <!-- Arrows -->
+      <line x1="150" y1="75" x2="170" y2="75" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="300" y1="75" x2="320" y2="75" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="450" y1="75" x2="470" y2="75" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="600" y1="75" x2="620" y2="75" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="750" y1="75" x2="770" y2="75" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Rollback -->
+      <rect x="320" y="150" width="280" height="50" rx="10" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+      <text x="460" y="172" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700">Auto-Rollback Trigger</text>
+      <text x="460" y="190" text-anchor="middle" fill="#fca5a5" font-size="9">Error rate &gt; 1% OR P99 latency &gt; 500ms OR health check fails</text>
+
+      <!-- Rollback arrows -->
+      <path d="M 385 110 L 385 150" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <path d="M 535 110 L 535 150" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+      <!-- Monitoring Details -->
+      <rect x="50" y="230" width="180" height="55" rx="8" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1"/>
+      <text x="140" y="252" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600">APM</text>
+      <text x="140" y="270" text-anchor="middle" fill="#94a3b8" font-size="8">Datadog, New Relic, Dynatrace</text>
+
+      <rect x="250" y="230" width="180" height="55" rx="8" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1"/>
+      <text x="340" y="252" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">RUM</text>
+      <text x="340" y="270" text-anchor="middle" fill="#94a3b8" font-size="8">Real User Monitoring (frontend)</text>
+
+      <rect x="450" y="230" width="180" height="55" rx="8" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1"/>
+      <text x="540" y="252" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="600">Synthetic Monitoring</text>
+      <text x="540" y="270" text-anchor="middle" fill="#94a3b8" font-size="8">Automated browser tests 24/7</text>
+
+      <rect x="650" y="230" width="180" height="55" rx="8" fill="rgba(139,92,246,0.08)" stroke="#8b5cf6" stroke-width="1"/>
+      <text x="740" y="252" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="600">Log Aggregation</text>
+      <text x="740" y="270" text-anchor="middle" fill="#94a3b8" font-size="8">ELK, CloudWatch, Loki</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <div class="slide-content">
+    <h2>Health Checks & Canary Deployments</h2>
+    <div class="two-col">
+      <div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">Python — Health Check Endpoint (FastAPI)</span></div>
+          <pre><code>from fastapi import FastAPI
+import asyncpg, aioredis
+
+app = FastAPI()
+
+@app.get("/health/live")
+async def liveness():
+    """Am I running? (K8s liveness probe)"""
+    return {"status": "alive"}
+
+@app.get("/health/ready")
+async def readiness():
+    """Can I serve traffic? Check deps."""
+    checks = {}
+    try:
+        conn = await asyncpg.connect(DB_URL)
+        await conn.execute("SELECT 1")
+        checks["database"] = "ok"
+    except Exception as e:
+        checks["database"] = f"fail: {e}"
+    
+    try:
+        redis = aioredis.from_url(REDIS_URL)
+        await redis.ping()
+        checks["cache"] = "ok"
+    except Exception as e:
+        checks["cache"] = f"fail: {e}"
+    
+    healthy = all(v == "ok" for v in checks.values())
+    return {
+        "status": "ready" if healthy else "degraded",
+        "checks": checks,
+        "version": "2.1.0",
+        "commit": "abc1234"
+    }</code></pre>
+        </div>
+      </div>
+      <div>
+        <h3>Canary Deployment Flow</h3>
+        <div class="example-box">
+          <div class="example-title">Progressive Traffic Shifting</div>
+          <ol>
+            <li><strong>Deploy canary</strong> (new version) alongside stable</li>
+            <li><strong>Route 5%</strong> traffic to canary</li>
+            <li><strong>Monitor</strong> for 10 minutes — compare error rates, latency, saturation</li>
+            <li>If healthy: <strong>increase to 25%</strong>, monitor 10 more minutes</li>
+            <li>If healthy: <strong>increase to 50%</strong> → <strong>100%</strong></li>
+            <li>If ANY metric degrades: <strong>auto-rollback to stable</strong></li>
+          </ol>
+        </div>
+        <h3>Auto-Rollback Triggers</h3>
+        <div class="warning-box">
+          <div class="warning-title">Automatic Rollback When:</div>
+          <ul>
+            <li>Error rate exceeds <strong>1%</strong> (5xx errors)</li>
+            <li>P99 latency exceeds <strong>500ms</strong></li>
+            <li>Health check fails <strong>3 consecutive times</strong></li>
+            <li>Memory usage exceeds <strong>85%</strong></li>
+            <li>CPU usage exceeds <strong>90%</strong> sustained</li>
+          </ul>
+        </div>
+        <p><strong>Tools:</strong> Argo Rollouts, Flagger, AWS CodeDeploy, Istio</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-4">
+  <div class="slide-content">
+    <h2>APM, RUM & Synthetic Monitoring</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Type</th><th>What It Monitors</th><th>Tools</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>APM</strong> (Application Performance)</td><td>Backend: traces, errors, DB queries</td><td>Datadog, New Relic, Dynatrace, X-Ray</td><td>Find slow API endpoints, DB bottlenecks</td></tr>
+          <tr><td><strong>RUM</strong> (Real User Monitoring)</td><td>Frontend: page load, JS errors, Core Web Vitals</td><td>Datadog RUM, New Relic Browser, Sentry</td><td>Measure actual user experience</td></tr>
+          <tr><td><strong>Synthetic</strong></td><td>Automated browser tests from global locations</td><td>Datadog Synthetics, Checkly, Pingdom</td><td>Detect outages before users report them</td></tr>
+          <tr><td><strong>Infrastructure</strong></td><td>CPU, memory, disk, network of hosts/containers</td><td>CloudWatch, Prometheus+Grafana</td><td>Capacity planning, resource alerts</td></tr>
+          <tr><td><strong>Log Aggregation</strong></td><td>Centralized structured logs</td><td>ELK, CloudWatch Logs, Loki+Grafana</td><td>Debugging, audit trail, compliance</td></tr>
+          <tr><td><strong>Error Tracking</strong></td><td>Exceptions, stack traces, source maps</td><td>Sentry, Bugsnag, Rollbar</td><td>Catch and fix errors fast</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example-box">
+      <div class="example-title">Post-Deploy Monitoring Checklist</div>
+      <p><strong>First 5 minutes:</strong> Health checks pass, no 5xx errors, latency normal<br>
+      <strong>First 30 minutes:</strong> Error rate stable, memory/CPU within bounds, no log anomalies<br>
+      <strong>First 24 hours:</strong> All SLOs met, no customer complaints, performance baseline established<br>
+      <strong>First week:</strong> No memory leaks, no slow query growth, canary metrics healthy</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="slide-content">
+    <h2>Key Takeaways</h2>
+    <div class="separator"></div>
+    <ul class="checklist">
+      <li>Every deployment needs <strong>health checks</strong> — liveness (am I alive?) and readiness (can I serve?)</li>
+      <li>Use <strong>canary deployments</strong> — progressively shift traffic (5% → 25% → 100%)</li>
+      <li>Set <strong>auto-rollback triggers</strong> — error rate, latency, health check failures</li>
+      <li>Combine <strong>APM + RUM + Synthetic</strong> for complete visibility (backend + frontend + proactive)</li>
+      <li>Use <strong>structured logging</strong> with correlation IDs for distributed tracing</li>
+      <li>Track <strong>Core Web Vitals</strong> (LCP, FID, CLS) with Real User Monitoring</li>
+      <li>Run <strong>synthetic tests 24/7</strong> from multiple regions — detect outages before users</li>
+      <li>Establish <strong>performance baselines</strong> — alert on deviations, not just thresholds</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+<script src="../assets/js/presentation.js"></script>
+</body>
+</html>
